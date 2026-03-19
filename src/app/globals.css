@@ -5,24 +5,24 @@
 @layer base {
   :root {
     --background: 40 20% 98%;
-    --foreground: 0 0% 10%;
+    --foreground: 0 0% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 0 0% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
-    --primary: 35 45% 40%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 35 45% 35%;
     --primary-foreground: 0 0% 100%;
     --secondary: 40 10% 94%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary-foreground: 0 0% 12%;
     --muted: 40 10% 94%;
-    --muted-foreground: 0 0% 30%;
-    --accent: 35 45% 40%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 35 45% 35%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 35 45% 40%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 35 45% 35%;
     --radius: 0rem;
   }
 }
@@ -44,17 +44,17 @@
 .font-accent { font-family: 'Great Vibes', cursive; }
 
 .luxury-glass {
-  @apply bg-background/90 backdrop-blur-md border-b border-border;
+  @apply bg-background/95 backdrop-blur-md border-b border-border;
 }
 
 .gold-text-gradient {
-  background: linear-gradient(135deg, #99753D 0%, #7A5C2E 100%);
+  background: linear-gradient(135deg, #8A652E 0%, #63471D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-bg-gradient {
-  background: linear-gradient(135deg, #99753D 0%, #7A5C2E 100%);
+  background: linear-gradient(135deg, #8A652E 0%, #63471D 100%);
 }
 
 @keyframes marquee {
@@ -63,5 +63,5 @@
 }
 
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 50s linear infinite;
 }

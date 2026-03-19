@@ -43,9 +43,9 @@ export default {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
-          gold: '#99753D',
-          'gold-light': '#B89355',
-          'gold-dark': '#7A5C2E',
+          gold: '#8A652E',
+          'gold-light': '#99753D',
+          'gold-dark': '#63471D',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -102,7 +102,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        marquee: 'marquee 40s linear infinite',
+        marquee: 'marquee 50s linear infinite',
       },
     },
   },
