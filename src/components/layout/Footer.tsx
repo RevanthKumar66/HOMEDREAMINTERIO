@@ -3,6 +3,15 @@ import Link from 'next/link';
 import { Facebook, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
 import { BrandName } from '@/components/ui/BrandName';
 
+const specialties = [
+  { name: 'Living Room', slug: 'living-room' },
+  { name: 'Bedroom', slug: 'bedroom' },
+  { name: 'Kitchen', slug: 'kitchen' },
+  { name: 'TV Unit', slug: 'tv-unit' },
+  { name: 'Bathroom', slug: 'bathroom' },
+  { name: 'Full Home', slug: 'full-home' },
+];
+
 export function Footer() {
   return (
     <footer className="bg-white border-t border-border pt-20 pb-10">
@@ -30,7 +39,7 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-subheading text-[10px] tracking-[0.3em] uppercase text-accent-gold font-bold">Explore</h4>
             <ul className="space-y-4 text-[11px] font-subheading tracking-widest uppercase text-foreground/60">
-              {['Home', 'About Us', 'Services', 'Portfolio', 'Contact'].map((item) => (
+              {['Home', 'About', 'Services', 'Portfolio', 'Contact'].map((item) => (
                 <li key={item} className="hover:text-accent-gold transition-colors">
                   <Link href={`/${item.toLowerCase().replace(' ', '-') === 'home' ? '' : item.toLowerCase().replace(' ', '-')}`}>{item}</Link>
                 </li>
@@ -42,9 +51,9 @@ export function Footer() {
           <div className="space-y-6">
             <h4 className="font-subheading text-[10px] tracking-[0.3em] uppercase text-accent-gold font-bold">Specialties</h4>
             <ul className="space-y-4 text-[11px] font-subheading tracking-widest uppercase text-foreground/60">
-              {['Living Room', 'Bedroom', 'Kitchen', 'TV Unit', 'Full Home'].map((item) => (
-                <li key={item} className="hover:text-accent-gold transition-colors cursor-pointer">
-                  {item}
+              {specialties.map((item) => (
+                <li key={item.slug} className="hover:text-accent-gold transition-colors">
+                  <Link href={`/services/${item.slug}`}>{item.name}</Link>
                 </li>
               ))}
             </ul>
