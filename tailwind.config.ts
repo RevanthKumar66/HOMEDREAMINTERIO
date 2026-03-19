@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -10,8 +11,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Lato', 'sans-serif'],
+        headline: ['Playfair Display', 'serif'],
+        display: ['Cormorant Garamond', 'serif'],
+        subheading: ['Josefin Sans', 'sans-serif'],
+        accent: ['Great Vibes', 'cursive'],
         code: ['monospace'],
       },
       colors: {
@@ -40,6 +44,9 @@ export default {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
+          gold: '#C9A96E',
+          'gold-light': '#E8C98A',
+          'gold-dark': '#A67C45',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -88,10 +95,15 @@ export default {
             height: '0',
           },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' }
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        marquee: 'marquee 30s linear infinite',
       },
     },
   },

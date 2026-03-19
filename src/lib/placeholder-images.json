@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Luxury living room with gold accents",
+      "imageUrl": "https://picsum.photos/seed/interior1/1920/1080",
+      "imageHint": "luxury living room"
+    },
+    {
+      "id": "service-living",
+      "description": "Modern living room design",
+      "imageUrl": "https://picsum.photos/seed/living/800/600",
+      "imageHint": "modern living"
+    },
+    {
+      "id": "service-bedroom",
+      "description": "Elegant bedroom design",
+      "imageUrl": "https://picsum.photos/seed/bedroom/800/600",
+      "imageHint": "elegant bedroom"
+    },
+    {
+      "id": "service-kitchen",
+      "description": "Modular kitchen design",
+      "imageUrl": "https://picsum.photos/seed/kitchen/800/600",
+      "imageHint": "modular kitchen"
+    },
+    {
+      "id": "portfolio-1",
+      "description": "Minimalist apartment Hyderabad",
+      "imageUrl": "https://picsum.photos/seed/p1/800/1000",
+      "imageHint": "minimalist interior"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Contemporary villa interior",
+      "imageUrl": "https://picsum.photos/seed/p2/800/800",
+      "imageHint": "contemporary villa"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "Luxury TV Unit design",
+      "imageUrl": "https://picsum.photos/seed/p3/1000/600",
+      "imageHint": "tv unit design"
+    },
+    {
+      "id": "about-designer",
+      "description": "Lead designer at HOMEDREAMINTERIO",
+      "imageUrl": "https://picsum.photos/seed/designer/600/800",
+      "imageHint": "interior designer"
+    },
+    {
+      "id": "before-img",
+      "description": "Empty room before renovation",
+      "imageUrl": "https://picsum.photos/seed/before/1200/800",
+      "imageHint": "empty room"
+    },
+    {
+      "id": "after-img",
+      "description": "Stunning room after renovation",
+      "imageUrl": "https://picsum.photos/seed/after/1200/800",
+      "imageHint": "luxury room"
+    }
+  ]
 }
