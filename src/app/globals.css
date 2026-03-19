@@ -10,19 +10,19 @@
     --card-foreground: 0 0% 12%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 12%;
-    --primary: 35 45% 35%;
+    --primary: 35 45% 25%;
     --primary-foreground: 0 0% 100%;
     --secondary: 40 10% 94%;
     --secondary-foreground: 0 0% 12%;
     --muted: 40 10% 94%;
     --muted-foreground: 0 0% 40%;
-    --accent: 35 45% 35%;
+    --accent: 35 45% 30%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 35 45% 35%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 35 45% 30%;
     --radius: 0rem;
   }
 }
@@ -48,13 +48,13 @@
 }
 
 .gold-text-gradient {
-  background: linear-gradient(135deg, #8A652E 0%, #63471D 100%);
+  background: linear-gradient(135deg, #7A5B2E 0%, #523A18 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-bg-gradient {
-  background: linear-gradient(135deg, #8A652E 0%, #63471D 100%);
+  background: linear-gradient(135deg, #7A5B2E 0%, #523A18 100%);
 }
 
 @keyframes marquee {
@@ -63,5 +63,5 @@
 }
 
 .animate-marquee {
-  animation: marquee 50s linear infinite;
+  animation: marquee 60s linear infinite;
 }

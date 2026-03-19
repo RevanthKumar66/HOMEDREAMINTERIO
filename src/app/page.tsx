@@ -16,12 +16,12 @@ export default function Home() {
         <TrustBar />
         
         {/* Philosophy Section - Balanced and Minimal */}
-        <section className="py-20 bg-white">
+        <section className="py-24 bg-white">
           <div className="container mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              {/* Left Side: Controlled Image Size */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+              {/* Left Side: Controlled Image Size to match text height */}
               <div className="flex justify-center lg:justify-end order-2 lg:order-1">
-                <div className="relative w-full max-w-[420px] aspect-[4/5] group">
+                <div className="relative w-full max-w-[320px] aspect-[4/5] group">
                   <div className="absolute -inset-2 border border-accent-gold/20 scale-95 group-hover:scale-100 transition-transform duration-1000" />
                   <img 
                     src="https://picsum.photos/seed/philosophy-minimal/800/1000" 
@@ -29,29 +29,29 @@ export default function Home() {
                     className="w-full h-full object-cover brightness-[1.02] transition-all duration-1000"
                     data-ai-hint="minimal interior"
                   />
-                  <div className="absolute -bottom-4 -right-4 bg-white border border-border p-4 shadow-lg">
-                    <span className="font-display text-3xl gold-text-gradient">4.9</span>
-                    <div className="font-subheading text-[7px] tracking-[0.2em] uppercase text-foreground/50 font-bold mt-0.5">Google Verified</div>
+                  <div className="absolute -bottom-4 -right-4 bg-white border border-border p-3 shadow-lg">
+                    <span className="font-display text-2xl gold-text-gradient">4.9</span>
+                    <div className="font-subheading text-[6px] tracking-[0.2em] uppercase text-foreground/50 font-bold mt-0.5">Google Verified</div>
                   </div>
                 </div>
               </div>
 
               {/* Right Side: Text Content */}
-              <div className="space-y-5 lg:pr-12 order-1 lg:order-2">
+              <div className="space-y-6 lg:pr-12 order-1 lg:order-2">
                 <div className="space-y-3">
                   <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">Philosophy</span>
-                  <h2 className="text-2xl md:text-4xl font-display leading-tight text-foreground">
+                  <h2 className="text-2xl md:text-3xl font-display leading-tight text-foreground">
                     Turning Spaces Into <br /><span className="italic gold-text-gradient">Soulful Experiences</span>
                   </h2>
-                  <div className="w-10 h-px bg-accent-gold" />
-                  <p className="text-foreground/70 text-[13px] font-body leading-relaxed max-w-md">
+                  <div className="w-8 h-px bg-accent-gold" />
+                  <p className="text-foreground/70 text-[12px] font-body leading-relaxed max-w-sm">
                     At HOMEDREAMINTERIO, we believe great interiors are more than
                     beautiful rooms — they are expressions of the people who live in them.
                     We listen first, design second, and deliver with absolute precision.
                   </p>
                 </div>
 
-                <ul className="space-y-2.5 font-subheading text-[9px] tracking-[0.15em] uppercase text-foreground/70 font-bold">
+                <ul className="space-y-3 font-subheading text-[9px] tracking-[0.15em] uppercase text-foreground/70 font-bold">
                   <li className="flex items-center space-x-3">
                     <span className="w-4 h-px bg-accent-gold" />
                     <span>Personalized Consultation</span>
