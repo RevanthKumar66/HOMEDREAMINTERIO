@@ -10,25 +10,31 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { aiGeneratedDesignBrief, AIGeneratedDesignBriefInput } from '@/ai/flows/ai-generated-design-brief-flow';
+import { Textarea } from '@/components/ui/textarea';
 import { CheckCircle2, ChevronRight, ChevronLeft, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useFirestore } from '@/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { cn } from '@/lib/utils';
 
 export default function GetQuotePage() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
+  const db = useFirestore();
 
-  const [formData, setFormData] = useState<Partial<AIGeneratedDesignBriefInput>>({
+  const [formData, setFormData] = useState({
     projectType: 'Full Home',
-    roomsToDesign: [],
+    roomsToDesign: [] as string[],
     approxSqft: '',
     currentState: 'Bare',
     stylePreference: 'Modern',
     budgetRange: '',
     name: '',
     areaInHyderabad: '',
+    email: '',
+    phoneNumber: '',
     additionalMessage: ''
   });
 
@@ -47,18 +53,22 @@ export default function GetQuotePage() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      // Using the provided GenAI flow for a brief generation (simulating lead processing)
-      const res = await aiGeneratedDesignBrief(formData as AIGeneratedDesignBriefInput);
+      await addDoc(collection(db, 'contact_submissions'), {
+        ...formData,
+        submissionType: 'QuoteRequest',
+        submissionDate: serverTimestamp(),
+      });
+      
       setSubmitted(true);
       toast({
         title: "Quote Request Sent!",
         description: "We've received your request. Our designer will contact you within 2 hours.",
       });
-    } catch (err) {
+    } catch (err: any) {
       toast({
         variant: "destructive",
         title: "Submission failed",
-        description: "Please check your inputs and try again.",
+        description: err.message || "Please check your internet connection and try again.",
       });
     } finally {
       setLoading(false);
@@ -75,11 +85,11 @@ export default function GetQuotePage() {
               <CheckCircle2 className="w-10 h-10 text-background" />
             </div>
             <h1 className="text-4xl font-display">Thank You, {formData.name}! 🎉</h1>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground font-body">
               Our expert designers at HOMEDREAMINTERIO are reviewing your project. 
               We will contact you at {formData.areaInHyderabad} within the next 2 hours.
             </p>
-            <Button asChild className="gold-bg-gradient text-background rounded-none w-full h-14">
+            <Button asChild className="gold-bg-gradient text-background rounded-none w-full h-14 border-none">
               <a href="/">Return Home</a>
             </Button>
           </div>
@@ -112,13 +122,13 @@ export default function GetQuotePage() {
                   <Label className="text-sm font-subheading tracking-widest uppercase">Project Type</Label>
                   <RadioGroup 
                     value={formData.projectType} 
-                    onValueChange={v => setFormData({...formData, projectType: v as any})}
+                    onValueChange={v => setFormData({...formData, projectType: v})}
                     className="grid grid-cols-1 md:grid-cols-2 gap-4"
                   >
                     {['Full Home', 'Single Room', 'Renovation', 'Consultation Only'].map(type => (
                       <div key={type} className="flex items-center space-x-2 border border-white/10 p-4 hover:border-accent-gold/50 transition-colors">
                         <RadioGroupItem value={type} id={type} className="border-accent-gold" />
-                        <Label htmlFor={type} className="cursor-pointer">{type}</Label>
+                        <Label htmlFor={type} className="cursor-pointer font-body">{type}</Label>
                       </div>
                     ))}
                   </RadioGroup>
@@ -130,7 +140,7 @@ export default function GetQuotePage() {
                     placeholder="e.g. 1500" 
                     value={formData.approxSqft}
                     onChange={e => setFormData({...formData, approxSqft: e.target.value})}
-                    className="bg-background border-white/10 h-12"
+                    className="bg-background border-white/10 h-12 rounded-none font-body"
                   />
                 </div>
               </div>
@@ -147,8 +157,9 @@ export default function GetQuotePage() {
                           id={room} 
                           checked={formData.roomsToDesign?.includes(room)}
                           onCheckedChange={() => handleRoomToggle(room)}
+                          className="rounded-none border-accent-gold"
                         />
-                        <Label htmlFor={room}>{room}</Label>
+                        <Label htmlFor={room} className="font-body">{room}</Label>
                       </div>
                     ))}
                   </div>
@@ -156,11 +167,11 @@ export default function GetQuotePage() {
 
                 <div className="space-y-4">
                   <Label className="text-sm font-subheading tracking-widest uppercase">Current State</Label>
-                  <Select value={formData.currentState} onValueChange={v => setFormData({...formData, currentState: v as any})}>
-                    <SelectTrigger className="bg-background border-white/10 h-12">
+                  <Select value={formData.currentState} onValueChange={v => setFormData({...formData, currentState: v})}>
+                    <SelectTrigger className="bg-background border-white/10 h-12 rounded-none font-body">
                       <SelectValue placeholder="Select state" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-background border-white/10 rounded-none">
                       <SelectItem value="Bare">Bare Shell</SelectItem>
                       <SelectItem value="Semi-furnished">Semi-furnished</SelectItem>
                     </SelectContent>
@@ -177,13 +188,13 @@ export default function GetQuotePage() {
                     {['Modern', 'Classic', 'Contemporary', 'Minimal', 'Traditional'].map(style => (
                       <div 
                         key={style}
-                        onClick={() => setFormData({...formData, stylePreference: style as any})}
+                        onClick={() => setFormData({...formData, stylePreference: style})}
                         className={cn(
-                          "cursor-pointer p-4 border transition-all text-center",
+                          "cursor-pointer p-4 border transition-all text-center rounded-none",
                           formData.stylePreference === style ? "border-accent-gold bg-accent-gold/5" : "border-white/10 hover:border-accent-gold/30"
                         )}
                       >
-                        <span className="text-xs uppercase tracking-widest">{style}</span>
+                        <span className="text-xs uppercase tracking-widest font-subheading">{style}</span>
                       </div>
                     ))}
                   </div>
@@ -199,7 +210,7 @@ export default function GetQuotePage() {
                     {['₹2L - ₹5L', '₹5L - ₹10L', '₹10L - ₹20L', '₹20L+'].map(range => (
                       <div key={range} className="flex items-center space-x-2">
                         <RadioGroupItem value={range} id={range} className="border-accent-gold" />
-                        <Label htmlFor={range}>{range}</Label>
+                        <Label htmlFor={range} className="font-body">{range}</Label>
                       </div>
                     ))}
                   </RadioGroup>
@@ -211,29 +222,49 @@ export default function GetQuotePage() {
               <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label className="text-xs uppercase tracking-widest text-muted-foreground">Full Name</Label>
+                    <Label className="text-xs uppercase tracking-widest text-muted-foreground font-subheading">Full Name</Label>
                     <Input 
                       value={formData.name} 
                       onChange={e => setFormData({...formData, name: e.target.value})}
-                      className="bg-background border-white/10 h-12"
+                      className="bg-background border-white/10 h-12 rounded-none font-body"
+                      required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-xs uppercase tracking-widest text-muted-foreground">Area in Hyderabad</Label>
+                    <Label className="text-xs uppercase tracking-widest text-muted-foreground font-subheading">Phone Number</Label>
+                    <Input 
+                      value={formData.phoneNumber} 
+                      onChange={e => setFormData({...formData, phoneNumber: e.target.value})}
+                      className="bg-background border-white/10 h-12 rounded-none font-body"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-widest text-muted-foreground font-subheading">Email Address</Label>
+                    <Input 
+                      type="email"
+                      value={formData.email} 
+                      onChange={e => setFormData({...formData, email: e.target.value})}
+                      className="bg-background border-white/10 h-12 rounded-none font-body"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs uppercase tracking-widest text-muted-foreground font-subheading">Area in Hyderabad</Label>
                     <Input 
                       value={formData.areaInHyderabad} 
                       onChange={e => setFormData({...formData, areaInHyderabad: e.target.value})}
-                      className="bg-background border-white/10 h-12"
+                      className="bg-background border-white/10 h-12 rounded-none font-body"
                       placeholder="e.g. Nizampet, Kukatpally"
+                      required
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs uppercase tracking-widest text-muted-foreground">Additional Requirements</Label>
+                  <Label className="text-xs uppercase tracking-widest text-muted-foreground font-subheading">Additional Requirements</Label>
                   <Textarea 
                     value={formData.additionalMessage} 
                     onChange={e => setFormData({...formData, additionalMessage: e.target.value})}
-                    className="bg-background border-white/10 h-24"
+                    className="bg-background border-white/10 h-24 rounded-none font-body"
                     placeholder="Tell us more about your dream space..."
                   />
                 </div>
@@ -245,20 +276,20 @@ export default function GetQuotePage() {
                 variant="ghost" 
                 onClick={prevStep} 
                 disabled={step === 1 || loading}
-                className="text-muted-foreground hover:text-accent-gold transition-colors"
+                className="text-muted-foreground hover:text-accent-gold transition-colors font-subheading uppercase tracking-widest text-xs"
               >
                 <ChevronLeft className="mr-2 w-4 h-4" /> Back
               </Button>
               
               {step < 4 ? (
-                <Button onClick={nextStep} className="gold-bg-gradient text-background rounded-none px-8 font-subheading tracking-widest uppercase text-xs h-12">
+                <Button onClick={nextStep} className="gold-bg-gradient text-background rounded-none px-8 font-subheading tracking-widest uppercase text-xs h-12 border-none">
                   Next Step <ChevronRight className="ml-2 w-4 h-4" />
                 </Button>
               ) : (
                 <Button 
                   onClick={handleSubmit} 
-                  disabled={loading || !formData.name || !formData.areaInHyderabad}
-                  className="gold-bg-gradient text-background rounded-none px-12 font-subheading tracking-widest uppercase text-xs h-12"
+                  disabled={loading || !formData.name || !formData.areaInHyderabad || !formData.phoneNumber}
+                  className="gold-bg-gradient text-background rounded-none px-12 font-subheading tracking-widest uppercase text-xs h-12 border-none"
                 >
                   {loading ? <Loader2 className="animate-spin" /> : "Send My Request"}
                 </Button>

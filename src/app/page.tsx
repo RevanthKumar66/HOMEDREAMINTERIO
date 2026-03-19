@@ -5,7 +5,6 @@ import { Hero } from '@/components/sections/Hero';
 import { TrustBar } from '@/components/sections/TrustBar';
 import { Services } from '@/components/sections/Services';
 import { PortfolioGrid } from '@/components/sections/PortfolioGrid';
-import { DesignRecommender } from '@/components/ai/DesignRecommender';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -17,14 +16,13 @@ export default function Home() {
         <Hero />
         <TrustBar />
         
-        {/* Quick About Snapshot */}
         <section className="py-24 bg-background overflow-hidden">
           <div className="container mx-auto px-4 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="relative group">
                 <div className="absolute -inset-4 border border-accent-gold/20 scale-95 group-hover:scale-100 transition-transform duration-700" />
                 <img 
-                  src="https://picsum.photos/seed/about/800/1000" 
+                  src="https://picsum.photos/seed/about-main/800/1000" 
                   alt="About Homedreaminterio" 
                   className="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700"
                 />
@@ -68,7 +66,7 @@ export default function Home() {
 
                 <div className="pt-6">
                   <Link href="/about" className="font-accent text-3xl text-accent-gold hover:text-accent-gold-light transition-colors">
-                    HomeDreamInterio
+                    Learn more about us
                   </Link>
                 </div>
               </div>
@@ -78,9 +76,7 @@ export default function Home() {
 
         <Services />
         <PortfolioGrid />
-        <DesignRecommender />
 
-        {/* CTA Banner */}
         <section className="py-24 gold-bg-gradient">
           <div className="container mx-auto px-4 md:px-8 text-center text-background space-y-8">
             <h2 className="text-4xl md:text-6xl font-display">Ready to Transform Your Home?</h2>
@@ -89,7 +85,7 @@ export default function Home() {
               No obligations, just inspiration for your dream space.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
-              <Button asChild className="bg-background text-foreground hover:bg-background/90 rounded-none h-14 px-10 font-subheading uppercase tracking-widest text-xs">
+              <Button asChild className="bg-background text-foreground hover:bg-background/90 rounded-none h-14 px-10 font-subheading uppercase tracking-widest text-xs border-none">
                 <Link href="/get-quote">Book Free Consultation</Link>
               </Button>
               <Button variant="outline" className="border-background text-background hover:bg-background/10 rounded-none h-14 px-10 font-subheading uppercase tracking-widest text-xs">
