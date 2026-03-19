@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, use } from 'react';
@@ -11,9 +10,16 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { useFirestore } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { Loader2, Send, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Loader2, Send, CheckCircle2, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const SERVICE_DATA: Record<string, any> = {
   "living-room": {
@@ -22,9 +28,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "We create living spaces that are both inviting and sophisticated. Our designs focus on comfort, flow, and the perfect balance of textures and lighting.",
     price: "Starting from ₹710/sqft",
     images: [
-      { id: "l1", url: "https://picsum.photos/seed/living1/800/1000", hint: "luxury living" },
-      { id: "l2", url: "https://picsum.photos/seed/living2/800/1000", hint: "modern lounge" },
-      { id: "l3", url: "https://picsum.photos/seed/living3/800/1000", hint: "elegant decor" },
+      { id: "l1", url: "https://picsum.photos/seed/living1/1200/800", hint: "luxury living" },
+      { id: "l2", url: "https://picsum.photos/seed/living2/1200/800", hint: "modern lounge" },
+      { id: "l3", url: "https://picsum.photos/seed/living3/1200/800", hint: "elegant decor" },
+      { id: "l4", url: "https://picsum.photos/seed/living4/1200/800", hint: "minimal sofa" },
+      { id: "l5", url: "https://picsum.photos/seed/living5/1200/800", hint: "ambient lighting" },
     ],
     process: [
       { step: "01", title: "Concept Board", desc: "Setting the mood with colors and textures." },
@@ -39,9 +47,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "Experience the ultimate in rest and relaxation. Our bedroom designs prioritize tranquility, luxury storage solutions, and personalized aesthetics.",
     price: "Custom Packages Available",
     images: [
-      { id: "b1", url: "https://picsum.photos/seed/bed1/800/1000", hint: "cozy bedroom" },
-      { id: "b2", url: "https://picsum.photos/seed/bed2/800/1000", hint: "luxury master suite" },
-      { id: "b3", url: "https://picsum.photos/seed/bed3/800/1000", hint: "modern wardrobe" },
+      { id: "b1", url: "https://picsum.photos/seed/bed1/1200/800", hint: "cozy bedroom" },
+      { id: "b2", url: "https://picsum.photos/seed/bed2/1200/800", hint: "luxury master suite" },
+      { id: "b3", url: "https://picsum.photos/seed/bed3/1200/800", hint: "modern wardrobe" },
+      { id: "b4", url: "https://picsum.photos/seed/bed4/1200/800", hint: "minimal bed" },
+      { id: "b5", url: "https://picsum.photos/seed/bed5/1200/800", hint: "bedroom lighting" },
     ],
     process: [
       { step: "01", title: "Mood Analysis", desc: "Defining your personal relaxation style." },
@@ -56,9 +66,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "High-performance kitchens designed for modern living. We use premium BWP Gurjan Plywood and branded fittings to ensure durability and style.",
     price: "Guaranteed Quality Fittings",
     images: [
-      { id: "k1", url: "https://picsum.photos/seed/kit1/800/1000", hint: "modular kitchen" },
-      { id: "k2", url: "https://picsum.photos/seed/kit2/800/1000", hint: "island kitchen" },
-      { id: "k3", url: "https://picsum.photos/seed/kit3/800/1000", hint: "modern cabinetry" },
+      { id: "k1", url: "https://picsum.photos/seed/kit1/1200/800", hint: "modular kitchen" },
+      { id: "k2", url: "https://picsum.photos/seed/kit2/1200/800", hint: "island kitchen" },
+      { id: "k3", url: "https://picsum.photos/seed/kit3/1200/800", hint: "modern cabinetry" },
+      { id: "k4", url: "https://picsum.photos/seed/kit4/1200/800", hint: "kitchen storage" },
+      { id: "k5", url: "https://picsum.photos/seed/kit5/1200/800", hint: "granite countertop" },
     ],
     process: [
       { step: "01", title: "Workflow Mapping", desc: "Designing for the perfect golden triangle." },
@@ -73,9 +85,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "Bespoke entertainment units that serve as a stunning focal point while managing all your media technology seamlessly.",
     price: "From ₹710/sqft",
     images: [
-      { id: "t1", url: "https://picsum.photos/seed/tv1/800/1000", hint: "modern tv unit" },
-      { id: "t2", url: "https://picsum.photos/seed/tv2/800/1000", hint: "minimal media wall" },
-      { id: "t3", url: "https://picsum.photos/seed/tv3/800/1000", hint: "luxury cabinet" },
+      { id: "t1", url: "https://picsum.photos/seed/tv1/1200/800", hint: "modern tv unit" },
+      { id: "t2", url: "https://picsum.photos/seed/tv2/1200/800", hint: "minimal media wall" },
+      { id: "t3", url: "https://picsum.photos/seed/tv3/1200/800", hint: "luxury cabinet" },
+      { id: "t4", url: "https://picsum.photos/seed/tv4/1200/800", hint: "backlit panel" },
+      { id: "t5", url: "https://picsum.photos/seed/tv5/1200/800", hint: "wooden tv wall" },
     ],
     process: [
       { step: "01", title: "Tech Survey", desc: "Assessing all your media and wiring needs." },
@@ -90,9 +104,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "Transform your daily routine into a spa-like experience with premium fixtures, elegant tiling, and ambient lighting.",
     price: "Turnkey Installations",
     images: [
-      { id: "ba1", url: "https://picsum.photos/seed/bath1/800/1000", hint: "luxury bathroom" },
-      { id: "ba2", url: "https://picsum.photos/seed/bath2/800/1000", hint: "spa shower" },
-      { id: "ba3", url: "https://picsum.photos/seed/bath3/800/1000", hint: "modern vanity" },
+      { id: "ba1", url: "https://picsum.photos/seed/bath1/1200/800", hint: "luxury bathroom" },
+      { id: "ba2", url: "https://picsum.photos/seed/bath2/1200/800", hint: "spa shower" },
+      { id: "ba3", url: "https://picsum.photos/seed/bath3/1200/800", hint: "modern vanity" },
+      { id: "ba4", url: "https://picsum.photos/seed/bath4/1200/800", hint: "marble bathroom" },
+      { id: "ba5", url: "https://picsum.photos/seed/bath5/1200/800", hint: "ambient bath" },
     ],
     process: [
       { step: "01", title: "Site Inspection", desc: "Checking plumbing and waterproofing states." },
@@ -107,9 +123,11 @@ const SERVICE_DATA: Record<string, any> = {
     description: "End-to-end interior solutions for your entire residence. We manage every detail from flooring to false ceilings and bespoke furniture.",
     price: "Best Price Guarantee",
     images: [
-      { id: "f1", url: "https://picsum.photos/seed/full1/800/1000", hint: "luxury penthouse" },
-      { id: "f2", url: "https://picsum.photos/seed/full2/800/1000", hint: "modern apartment" },
-      { id: "f3", url: "https://picsum.photos/seed/full3/800/1000", hint: "home tour" },
+      { id: "f1", url: "https://picsum.photos/seed/full1/1200/800", hint: "luxury penthouse" },
+      { id: "f2", url: "https://picsum.photos/seed/full2/1200/800", hint: "modern apartment" },
+      { id: "f3", url: "https://picsum.photos/seed/full3/1200/800", hint: "home tour" },
+      { id: "f4", url: "https://picsum.photos/seed/full4/1200/800", hint: "minimal villa" },
+      { id: "f5", url: "https://picsum.photos/seed/full5/1200/800", hint: "contemporary house" },
     ],
     process: [
       { step: "01", title: "Holistic Design", desc: "Creating a cohesive theme for all rooms." },
@@ -181,27 +199,46 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* Gallery Section */}
-        <section className="py-24">
+        {/* Gallery Carousel Section */}
+        <section className="py-24 bg-white overflow-hidden">
           <div className="container mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {data.images.map((img: any) => (
-                <div key={img.id} className="aspect-[4/5] relative overflow-hidden bg-secondary/10 group">
-                  <Image 
-                    src={img.url} 
-                    alt={img.hint} 
-                    fill 
-                    className="object-cover brightness-[1.02] group-hover:scale-105 transition-transform duration-1000"
-                    data-ai-hint={img.hint}
-                  />
-                </div>
-              ))}
+            <div className="text-center mb-12 space-y-2">
+              <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">Project Showcase</span>
+              <h2 className="text-3xl font-display text-foreground">Recent Transformations</h2>
             </div>
+            
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full relative"
+            >
+              <CarouselContent className="-ml-4">
+                {data.images.map((img: any) => (
+                  <CarouselItem key={img.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                    <div className="aspect-[3/2] relative overflow-hidden bg-secondary/10 group border border-border">
+                      <Image 
+                        src={img.url} 
+                        alt={img.hint} 
+                        fill 
+                        className="object-cover brightness-[1.02] group-hover:scale-105 transition-transform duration-1000"
+                        data-ai-hint={img.hint}
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center gap-4 mt-10">
+                <CarouselPrevious className="static translate-y-0 rounded-none border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white" />
+                <CarouselNext className="static translate-y-0 rounded-none border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white" />
+              </div>
+            </Carousel>
           </div>
         </section>
 
         {/* Process Section */}
-        <section className="py-24 bg-white border-y border-border">
+        <section className="py-24 bg-secondary/10 border-y border-border">
           <div className="container mx-auto px-6 md:px-12">
             <div className="text-center mb-16 space-y-3">
               <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">The Roadmap</span>
@@ -220,7 +257,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Inquiry Form */}
-        <section className="py-24 bg-secondary/10">
+        <section className="py-24 bg-white">
           <div className="container mx-auto px-6 max-w-4xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div className="space-y-6">
