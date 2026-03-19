@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -7,36 +8,42 @@ import Link from 'next/link';
 
 const services = [
   {
+    slug: "living-room",
     title: "Living Room Design",
     description: "Curated furniture, lighting, and textures that define your unique lifestyle.",
     icon: Sofa,
     price: "From ₹710/sqft"
   },
   {
+    slug: "bedroom",
     title: "Bedroom Interiors",
     description: "Luxury wardrobes and ambient lighting for your private sanctuary.",
     icon: Bed,
     price: "Custom Packages"
   },
   {
+    slug: "kitchen",
     title: "Modular Kitchen",
     description: "Functional layouts with premium finishes and smart storage solutions.",
     icon: ChefHat,
     price: "BWP Gurjan Plywood"
   },
   {
+    slug: "tv-unit",
     title: "TV Unit Design",
     description: "Elegant bespoke units that serve as the focal point of your hall.",
     icon: Tv,
     price: "From ₹710/sqft"
   },
   {
+    slug: "bathroom",
     title: "Bathroom Design",
     description: "Modern fixtures, premium tile work, and spa-inspired aesthetics.",
     icon: Bath,
     price: "Turnkey Solutions"
   },
   {
+    slug: "full-home",
     title: "Full Home Interiors",
     description: "End-to-end design and flawless execution for your entire residence.",
     icon: HomeIcon,
@@ -74,7 +81,7 @@ export function Services() {
                 </div>
                 <div className="pt-2 flex flex-col space-y-2">
                   <span className="font-subheading text-[8px] tracking-widest uppercase text-accent-gold font-bold">{service.price}</span>
-                  <Link href="/services" className="font-subheading text-[8px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors inline-flex items-center group/link">
+                  <Link href={`/services/${service.slug}`} className="font-subheading text-[8px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors inline-flex items-center group/link">
                     Explore Details
                     <span className="ml-1.5 w-3 h-px bg-foreground/30 group-hover/link:bg-accent-gold group-hover/link:w-6 transition-all" />
                   </Link>
