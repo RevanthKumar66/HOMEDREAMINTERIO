@@ -1,20 +1,17 @@
+
 import Link from 'next/link';
 import { Facebook, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
+import { BrandName } from '@/components/ui/BrandName';
 
 export function Footer() {
   return (
     <footer className="bg-white border-t border-border pt-20 pb-10">
       <div className="container mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
+          {/* Brand with Typing Animation */}
           <div className="space-y-6">
-            <Link href="/" className="flex flex-col">
-              <span className="font-display text-xl tracking-tight text-foreground">
-                HOMEDREAMINTERIO
-              </span>
-              <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">
-                We Adopt Your Needs
-              </span>
+            <Link href="/">
+              <BrandName className="text-xl" />
             </Link>
             <p className="text-foreground/60 text-xs leading-relaxed max-w-xs font-body">
               Hyderabad&apos;s finest premium interior design studio specializing in luxury, 

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -5,6 +6,7 @@ import Link from 'next/link';
 import { Menu, X, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { BrandName } from '@/components/ui/BrandName';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -34,14 +36,9 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex flex-col group">
-          <span className="font-display text-sm tracking-tight text-foreground group-hover:text-accent-gold-dark transition-colors font-bold uppercase">
-            HOMEDREAMINTERIO
-          </span>
-          <span className="font-subheading text-[6px] tracking-[0.3em] uppercase text-accent-gold font-bold">
-            We Adopt Your Needs
-          </span>
+        {/* Logo with Typing Animation */}
+        <Link href="/">
+          <BrandName />
         </Link>
 
         {/* Desktop Nav */}
