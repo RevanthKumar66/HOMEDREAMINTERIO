@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * HOMEDREAMINTERIO Security Rules
+     * 
+     * Core Philosophy:
+     * This ruleset implements a strict Administrative Control model. The application serves primarily 
+     * as a public marketing platform for an interior design firm. Consequently, most data is 
+     * globally readable to support SEO and public browsing, while write operations are restricted 
+     * to verified administrators.
+     *
+     * Data Structure:
+     * Data is organized into top-level collections representing different aspects of the business:
+     * - Content Collections: /services, /projects, /blog_posts, etc. (Public Read, Admin Write)
+     * - Lead Generation: /contact_submissions (Public Create, Admin Read/Write)
+     * - Authorization: /admin_roles (Internal use for Role-Based Access Control)
+     *
+     * Key Security Decisions:
+     * 1. DBAC (Database-Based Access Control): Admin status is determined by the existence of a 
+     *    document in the `/admin_roles` collection corresponding to the user's UID.
+     * 2. Public Accessibility: Marketing content (projects, testimonials, etc.) is open for 
+     *    public 'get' and 'list' operations to ensure zero friction for potential clients.
+     * 3. Lead Privacy: Contact submissions contain PII (Personally Identifiable Information) 
+     *    and are strictly restricted to admin-only access after creation.
+     * 4. Prototyping Flexibility: Rules focus on "Who" can access data rather than "What" the 
+     *    data looks like, allowing for rapid schema evolution.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is from a signed-in user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user has an entry in the admin_roles collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid));
+    }
+
+    /** @description Combines admin check with existence check for destructive operations. */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for public marketing content collections managed by admins.
+     * @path /services, /projects, /testimonials, /blog_posts, /faqs, /team_members, /awards, 
+     *       /company_statistics, /categories, /styles, /materials, /pricing_plans
+     * @allow (get, list) for any user (public).
+     * @allow (create, update, delete) only for authenticated admins.
+     * @deny (write) for non-admin users.
+     * @principle Public Read with Admin-Only Writes.
+     */
+    match /{publicContent}/{docId} {
+      allow get, list: if publicContent in [
+        'services', 'projects', 'testimonials', 'blog_posts', 'faqs', 
+        'team_members', 'awards', 'company_statistics', 'categories', 
+        'styles', 'materials', 'pricing_plans'
+      ];
+      
+      allow create: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Collection for potential clients to submit inquiries.
+     * @path /contact_submissions/{submissionId}
+     * @allow (create) for anyone (to allow lead generation).
+     * @allow (get, list, update, delete) only for authenticated admins.
+     * @deny (read/update/delete) for the general public or regular users.
+     * @principle Secure lead intake with administrative oversight.
+     */
+    match /contact_submissions/{submissionId} {
+      allow create: if true;
+      allow get, list: if isAdmin();
+      allow update, delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Roles collection used for DBAC (Database-Based Access Control).
+     * @path /admin_roles/{uid}
+     * @allow (get) for the user themselves to verify their own admin status.
+     * @allow (list, create, update, delete) denied for all client-side requests.
+     * @deny (write) to prevent users from escalating their own privileges.
+     * @principle Existence-over-content for atomic authorization checks.
+     */
+    match /admin_roles/{uid} {
+      // Users can check their own role status if needed for UI logic
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      
+      // Admin roles are managed via Firebase Console or Admin SDK for maximum security
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+  }
+}
+
+/**
+ * PROTOTYPING NOTE:
+ * These rules prioritize authorization (who) over validation (what). 
+ * Relational integrity checks (e.g., ensuring a Project points to a valid Style) 
+ * are omitted to allow for rapid data structure changes during development. 
+ * Ensure that for 'ContactSubmissions', the client-side code provides 
+ * necessary fields as the 'create' rule is open.
+ */

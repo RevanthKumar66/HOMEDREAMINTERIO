@@ -1,0 +1,808 @@
+{
+  "entities": {
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a specific interior design service offered by HOMEDREAMINTERIO.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Service entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the interior design service, e.g., 'Living Room Design'."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary of the service."
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL to an SVG icon representing the service.",
+          "format": "uri"
+        },
+        "startingPriceText": {
+          "type": "string",
+          "description": "Textual representation of the starting price for the service, e.g., 'Starting from ₹710/sqft'."
+        },
+        "fullDescription": {
+          "type": "string",
+          "description": "A detailed description of what the service entails, for dedicated service pages."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to a primary image associated with the service.",
+          "format": "uri"
+        },
+        "features": {
+          "type": "array",
+          "description": "A list of features or inclusions for this service.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to Category IDs that describe this service. (Relationship: Category N:N Service)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "iconUrl",
+        "startingPriceText"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents a completed interior design project in the portfolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Project entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the project, often combining room type and location."
+        },
+        "description": {
+          "type": "string",
+          "description": "A design story or brief describing the project's challenge and solution."
+        },
+        "roomCategoryIds": {
+          "type": "array",
+          "description": "References to Category IDs representing the room types involved (e.g., 'Living Room', 'Full Home'). (Relationship: Category N:N Project)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "styleId": {
+          "type": "string",
+          "description": "Reference to the Style ID that best describes the project's aesthetic. (Relationship: Style 1:N Project)"
+        },
+        "areaSqFt": {
+          "type": "number",
+          "description": "The approximate area of the space in square feet."
+        },
+        "durationWeeks": {
+          "type": "number",
+          "description": "The duration of the project in weeks."
+        },
+        "budgetRangeText": {
+          "type": "string",
+          "description": "A textual representation of the project's budget range, e.g., '₹5L - ₹10L'."
+        },
+        "materialsUsed": {
+          "type": "array",
+          "description": "A list of key materials used in the project.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mainImageUrl": {
+          "type": "string",
+          "description": "URL to the primary image for the project, typically used for gallery thumbnails.",
+          "format": "uri"
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "An array of URLs to all images showcasing the project, for a full gallery/lightbox.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "beforeImageUrl": {
+          "type": "string",
+          "description": "URL to the 'before' image for a transformation showcase.",
+          "format": "uri"
+        },
+        "afterImageUrl": {
+          "type": "string",
+          "description": "URL to the 'after' image for a transformation showcase.",
+          "format": "uri"
+        },
+        "designerNotes": {
+          "type": "string",
+          "description": "Additional notes or insights from the designer about the project."
+        },
+        "location": {
+          "type": "string",
+          "description": "The specific area or locality in Hyderabad where the project was completed."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "A flag indicating if the project should be featured on the homepage or other prominent sections."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "roomCategoryIds",
+        "styleId",
+        "areaSqFt",
+        "durationWeeks",
+        "budgetRangeText",
+        "materialsUsed",
+        "mainImageUrl",
+        "imageUrls",
+        "location"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a client review or testimonial.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "reviewerName": {
+          "type": "string",
+          "description": "The name of the client who provided the testimonial."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the client, e.g., 'Gachibowli, Hyderabad'."
+        },
+        "rating": {
+          "type": "number",
+          "description": "The star rating given by the client (e.g., 4.9 or 5).",
+          "format": "float"
+        },
+        "reviewDate": {
+          "type": "string",
+          "description": "The date when the review was submitted.",
+          "format": "date-time"
+        },
+        "reviewText": {
+          "type": "string",
+          "description": "The actual text of the client's review."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "URL to the reviewer's avatar or profile picture.",
+          "format": "uri"
+        },
+        "source": {
+          "type": "string",
+          "description": "The source of the review, e.g., 'Google Verified'."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Optional reference to a Project ID if the testimonial is specific to a completed project. (Relationship: Project 1:N Testimonial)"
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Optional reference to a Service ID if the testimonial is specific to a service. (Relationship: Service 1:N Testimonial)"
+        }
+      },
+      "required": [
+        "id",
+        "reviewerName",
+        "location",
+        "rating",
+        "reviewDate",
+        "reviewText",
+        "source"
+      ]
+    },
+    "BlogPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BlogPost",
+      "type": "object",
+      "description": "Represents an article or post in the blog section.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BlogPost entity."
+        },
+        "slug": {
+          "type": "string",
+          "description": "A URL-friendly unique identifier for the blog post."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the blog post."
+        },
+        "mainImageUrl": {
+          "type": "string",
+          "description": "URL to the main image or thumbnail for the blog post.",
+          "format": "uri"
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to Category IDs for blog categories (e.g., 'Design Trends', 'Modular Kitchen'). (Relationship: Category N:N BlogPost)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "The date and time when the blog post was published.",
+          "format": "date-time"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "A short summary or preview of the blog post content."
+        },
+        "content": {
+          "type": "string",
+          "description": "The full content of the blog post, possibly in HTML or Markdown format."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to the TeamMember ID who authored the blog post. (Relationship: TeamMember 1:N BlogPost)"
+        },
+        "readTimeMinutes": {
+          "type": "number",
+          "description": "The estimated reading time for the blog post in minutes."
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "mainImageUrl",
+        "categoryIds",
+        "publishDate",
+        "excerpt",
+        "content",
+        "authorId",
+        "readTimeMinutes"
+      ]
+    },
+    "ContactSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactSubmission",
+      "type": "object",
+      "description": "Represents a lead generated through contact forms or quote requests.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactSubmission entity."
+        },
+        "submissionType": {
+          "type": "string",
+          "description": "The type of submission, e.g., 'QuoteRequest' or 'GeneralInquiry'."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the client."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The client's phone number."
+        },
+        "email": {
+          "type": "string",
+          "description": "The client's email address.",
+          "format": "email"
+        },
+        "area": {
+          "type": "string",
+          "description": "The client's area or locality in Hyderabad."
+        },
+        "message": {
+          "type": "string",
+          "description": "The client's message or general inquiry."
+        },
+        "preferredContactTime": {
+          "type": "string",
+          "description": "The client's preferred date/time for consultation or contact, if specified.",
+          "format": "date-time"
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date and time when the form was submitted.",
+          "format": "date-time"
+        },
+        "projectType": {
+          "type": "string",
+          "description": "The type of project the client is inquiring about, e.g., 'Full Home', 'Single Room'."
+        },
+        "roomsToDesign": {
+          "type": "array",
+          "description": "A list of rooms the client is interested in designing.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approximateSqFt": {
+          "type": "number",
+          "description": "The approximate square footage of the space to be designed."
+        },
+        "currentSpaceState": {
+          "type": "string",
+          "description": "The current state of the space, e.g., 'bare', 'semi-furnished'."
+        },
+        "stylePreferenceId": {
+          "type": "string",
+          "description": "Reference to the Style ID preferred by the client. (Relationship: Style 1:N ContactSubmission)"
+        },
+        "budgetRangeText": {
+          "type": "string",
+          "description": "A textual representation of the client's preferred budget range."
+        }
+      },
+      "required": [
+        "id",
+        "submissionType",
+        "fullName",
+        "phoneNumber",
+        "email",
+        "area",
+        "submissionDate"
+      ]
+    },
+    "FAQ": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FAQ",
+      "type": "object",
+      "description": "Represents a frequently asked question and its answer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FAQ entity."
+        },
+        "question": {
+          "type": "string",
+          "description": "The text of the frequently asked question."
+        },
+        "answer": {
+          "type": "string",
+          "description": "The detailed answer to the question."
+        },
+        "category": {
+          "type": "string",
+          "description": "A category for the FAQ, e.g., 'Services', 'Pricing', 'General'."
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "answer",
+        "category"
+      ]
+    },
+    "TeamMember": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TeamMember",
+      "type": "object",
+      "description": "Represents a member of the HOMEDREAMINTERIO team.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TeamMember entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the team member."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role or title of the team member, e.g., 'Founder', 'Lead Designer'."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or a fun fact about the team member."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the team member's photograph.",
+          "format": "uri"
+        },
+        "socialLinks": {
+          "type": "array",
+          "description": "An array of URLs to the team member's social media profiles (e.g., LinkedIn, Instagram).",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "bio",
+        "imageUrl"
+      ]
+    },
+    "Award": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Award",
+      "type": "object",
+      "description": "Represents an award, certification, or recognition received by HOMEDREAMINTERIO.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Award entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the award or recognition."
+        },
+        "issuingBody": {
+          "type": "string",
+          "description": "The organization or body that issued the award."
+        },
+        "year": {
+          "type": "number",
+          "description": "The year the award was received."
+        },
+        "iconUrl": {
+          "type": "string",
+          "description": "URL to the icon or logo associated with the award or issuing body.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "issuingBody",
+        "year",
+        "iconUrl"
+      ]
+    },
+    "CompanyStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CompanyStatistic",
+      "type": "object",
+      "description": "Represents key statistical achievements and metrics for HOMEDREAMINTERIO.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CompanyStatistic entity. (Expected to be a singleton, e.g., 'mainStats')"
+        },
+        "projectsCompleted": {
+          "type": "number",
+          "description": "The total number of interior design projects successfully completed."
+        },
+        "googleRating": {
+          "type": "number",
+          "description": "The average rating received on Google (e.g., 4.9)."
+        },
+        "clientSatisfactionPercent": {
+          "type": "number",
+          "description": "The percentage of client satisfaction (e.g., 100)."
+        },
+        "yearsExperience": {
+          "type": "number",
+          "description": "The number of years of experience in the interior design industry."
+        }
+      },
+      "required": [
+        "id",
+        "projectsCompleted",
+        "googleRating",
+        "clientSatisfactionPercent",
+        "yearsExperience"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "A generic entity for organizing content like services, projects, or blog posts.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category, e.g., 'Living Room', 'Modern', 'Design Trends'."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of content this category applies to, e.g., 'ProjectRoom', 'ProjectStyle', 'Blog', 'Service'."
+        },
+        "description": {
+          "type": "string",
+          "description": "An optional brief description of the category."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ]
+    },
+    "Style": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Style",
+      "type": "object",
+      "description": "Represents a distinct interior design style.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Style entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the design style, e.g., 'Modern', 'Classic', 'Luxury'."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the design style."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to an image representing this design style, for style cards.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "imageUrl"
+      ]
+    },
+    "Material": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Material",
+      "type": "object",
+      "description": "Represents a material used in interior design projects.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Material entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the material, e.g., 'BWP Gurjan Plywood', 'Italian Marble'."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type or category of the material, e.g., 'Wood', 'Stone', 'Fabric', 'Tile'."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to a sample image or swatch of the material.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description or properties of the material."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "imageUrl",
+        "description"
+      ]
+    },
+    "PricingPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PricingPlan",
+      "type": "object",
+      "description": "Represents a tiered pricing plan for services or packages.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PricingPlan entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the pricing plan, e.g., 'Essential', 'Premium', 'Luxury'."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short summary description of the pricing plan."
+        },
+        "priceText": {
+          "type": "string",
+          "description": "Textual representation of the plan's price or pricing model, e.g., 'Starting from ₹X/sqft'."
+        },
+        "features": {
+          "type": "array",
+          "description": "A list of key features or benefits included in this plan.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "A flag indicating if this pricing plan should be highlighted as a featured option."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "priceText",
+        "features"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/services",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Publicly accessible collection of interior design services offered by HOMEDREAMINTERIO. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/projects",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Publicly accessible collection of completed interior design projects for HOMEDREAMINTERIO's portfolio. Supports querying and listing of projects for the portfolio gallery. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/testimonials",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Publicly accessible collection of client testimonials and reviews. Used for displaying social proof throughout the website. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/blog_posts",
+        "definition": {
+          "entityName": "BlogPost",
+          "schema": {
+            "$ref": "#/backend/entities/BlogPost"
+          },
+          "description": "Publicly accessible collection of blog articles and design tips. Supports filtering and detailed viewing of blog content. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/contact_submissions",
+        "definition": {
+          "entityName": "ContactSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactSubmission"
+          },
+          "description": "Private collection for storing client inquiries and quote requests submitted via website forms. Access to this collection is restricted to authenticated administrators only (e.g., via a separate '/admin_roles/{uid}' collection for role-based access control), ensuring the security and privacy of lead data. This segregation ensures a homogeneous security posture for sensitive data, enabling QAPs for administrator-only listing."
+        }
+      },
+      {
+        "path": "/faqs",
+        "definition": {
+          "entityName": "FAQ",
+          "schema": {
+            "$ref": "#/backend/entities/FAQ"
+          },
+          "description": "Publicly accessible collection of frequently asked questions and their answers. Organizes common queries for clients. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/team_members",
+        "definition": {
+          "entityName": "TeamMember",
+          "schema": {
+            "$ref": "#/backend/entities/TeamMember"
+          },
+          "description": "Publicly accessible collection of HOMEDREAMINTERIO team member profiles. Displays team expertise and personal touch. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/awards",
+        "definition": {
+          "entityName": "Award",
+          "schema": {
+            "$ref": "#/backend/entities/Award"
+          },
+          "description": "Publicly accessible collection of awards, certifications, and recognitions received by HOMEDREAMINTERIO. Used for building trust and credibility. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/company_statistics",
+        "definition": {
+          "entityName": "CompanyStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/CompanyStatistic"
+          },
+          "description": "Publicly accessible collection for key company statistics and metrics (e.g., projects completed, ratings). Expected to contain a single document (e.g., 'mainStats'). All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/categories",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Publicly accessible collection for organizing content across services, projects, and blog posts (e.g., 'Living Room', 'Modern', 'Design Trends'). All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/styles",
+        "definition": {
+          "entityName": "Style",
+          "schema": {
+            "$ref": "#/backend/entities/Style"
+          },
+          "description": "Publicly accessible collection defining distinct interior design styles (e.g., 'Modern', 'Classic', 'Luxury'). Used for project tagging and client preferences. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/materials",
+        "definition": {
+          "entityName": "Material",
+          "schema": {
+            "$ref": "#/backend/entities/Material"
+          },
+          "description": "Publicly accessible collection of materials used in interior design projects. Showcases quality and expertise. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/pricing_plans",
+        "definition": {
+          "entityName": "PricingPlan",
+          "schema": {
+            "$ref": "#/backend/entities/PricingPlan"
+          },
+          "description": "Publicly accessible collection of tiered pricing plans for services or packages. All documents in this collection share the same public read security posture, enabling QAPs for efficient listing. Content is managed by administrators."
+        }
+      },
+      {
+        "path": "/admin_roles/{uid}",
+        "definition": {
+          "entityName": "admin_role",
+          "schema": {
+            "$ref": "#/backend/entities/TeamMember"
+          },
+          "description": "Collection to define and manage administrator roles based on user UIDs. This collection uses **Existence over Content** for authorization; if a document exists for `request.auth.uid`, the user is an admin. This enables robust and debuggable DBAC for managing all website content (write/update/delete access to `/services`, `/projects`, etc., and read/write access to `/contact_submissions`). While not directly mapped to a specific schema, `TeamMember` is used as a placeholder to satisfy schema validation for entityName, as admin roles would typically be assigned to team members.",
+          "params": [
+            {
+              "name": "uid",
+              "description": "The unique user ID (UID) of the Firebase Authenticated user who holds an administrator role."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The proposed Firestore structure prioritizes security, scalability, and debuggability by strictly adhering to the core design principles, especially Authorization Independence and Structural Segregation.\n\n**Authorization Independence:** Given that the application primarily deals with public marketing content and has no explicit multi-user collaboration or user-generated content features beyond simple contact forms, hierarchical authorization dependencies are inherently minimized. All entity collections (e.g., `/services`, `/projects`, `/blog_posts`) are designed as top-level collections. This eliminates the need for `get()` calls in security rules to check parent document attributes, which would otherwise complicate atomic operations and debugging. The only exception to public access is `ContactSubmission` data. For future admin-level write access (to manage all public content) and read/write access to sensitive contact submissions, a separate `/admin_roles/{uid}` collection is recommended. This collection uses the 'Existence over Content' pattern for DBAC, where the presence of a document with the authenticated user's UID signifies an admin role. This makes admin authorization entirely independent and atomic, verifiable with a single `get()` on the `/admin_roles` collection, without affecting data integrity of the content collections.\n\n**Structural Segregation (Homogeneous Security Posture):** This principle is rigorously applied. All public-facing content (services, projects, testimonials, blog posts, FAQs, team members, awards, company statistics, categories, styles, and pricing plans) is grouped into dedicated top-level collections. Every document within these collections shares the same security posture: publicly readable by anyone (authenticated or unauthenticated users) and privately writable/updatable/deletable by authenticated administrators. This simplifies security rules immensely, as a single `allow read: if true;` rule can cover all documents in these collections, while `allow write: if isAdmin();` handles administrative access.\n\n**QAPs (Rules are not Filters):** This structure naturally supports Query-As-Permissions (QAPs). Since all documents within collections like `/services` or `/projects` are intended to be publicly readable, any `list` query on these collections will return all documents, and all returned documents will be authorized. There's no expectation for Firestore rules to filter out unauthorized documents from a query result for these public collections. For the sensitive `contact_submissions` collection, only authenticated administrators are authorized to read documents. A `list` query from an admin will thus return all submissions, and all results will be authorized. An unauthenticated or non-admin user attempting a `list` query would be denied access by the rule, not receive a partial, filtered list. This strict segregation and clear access intent ensure that security rules are straightforward and efficiently support QAPs."
+  }
+}
