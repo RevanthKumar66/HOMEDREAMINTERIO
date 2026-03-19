@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -21,7 +20,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -30,49 +29,48 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-16 flex items-center",
-        isScrolled ? "luxury-glass h-14" : "bg-transparent"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-20 flex items-center",
+        isScrolled ? "luxury-glass h-16 shadow-sm" : "bg-transparent"
       )}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between relative">
+      <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex flex-col group">
-          <span className="font-display text-lg tracking-tight text-foreground group-hover:text-accent-gold transition-colors">
+          <span className="font-display text-base tracking-tight text-foreground group-hover:text-accent-gold transition-colors">
             HOMEDREAMINTERIO
           </span>
-          <span className="font-subheading text-[8px] tracking-[0.3em] uppercase text-accent-gold">
+          <span className="font-subheading text-[7px] tracking-[0.3em] uppercase text-accent-gold font-bold">
             We Adopt Your Needs
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-6">
+        <nav className="hidden lg:flex items-center space-x-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="font-subheading text-[11px] tracking-widest uppercase hover:text-accent-gold transition-colors relative group py-1"
+              className="font-subheading text-[10px] tracking-widest uppercase text-foreground/80 hover:text-accent-gold transition-colors relative py-1"
             >
               {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-gold transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden lg:flex items-center space-x-4">
-          <a href="tel:09032456454" className="flex items-center space-x-2 text-xs font-subheading hover:text-accent-gold transition-colors">
-            <Phone className="w-3.5 h-3.5 text-accent-gold" />
+        <div className="hidden lg:flex items-center space-x-6">
+          <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors">
+            <Phone className="w-3 h-3 text-accent-gold" />
             <span>090324 56454</span>
           </a>
-          <Button asChild variant="outline" className="border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-background transition-all rounded-none font-subheading uppercase tracking-widest text-[10px] h-8 px-4">
+          <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-6 border-none">
             <Link href="/get-quote">Get Free Quote</Link>
           </Button>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-foreground hover:text-accent-gold transition-colors z-50 p-2"
+          className="lg:hidden text-foreground hover:text-accent-gold transition-colors p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -80,24 +78,24 @@ export function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="absolute top-full right-4 mt-2 w-56 bg-secondary/95 backdrop-blur-md border border-white/10 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden">
-            <div className="p-4 flex flex-col space-y-4">
+          <div className="absolute top-16 right-4 w-52 bg-white border border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden">
+            <div className="flex flex-col">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-subheading text-xs uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors"
+                  className="px-6 py-4 font-subheading text-[10px] uppercase tracking-widest text-foreground hover:bg-secondary hover:text-accent-gold transition-all"
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-3 border-t border-white/10 space-y-4">
-                <a href="tel:09032456454" className="flex items-center space-x-2 text-xs font-subheading">
-                  <Phone className="w-3.5 h-3.5 text-accent-gold" />
+              <div className="p-6 bg-secondary/30 border-t border-border space-y-4">
+                <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading uppercase tracking-widest">
+                  <Phone className="w-3 h-3 text-accent-gold" />
                   <span>090324 56454</span>
                 </a>
-                <Button asChild className="w-full gold-bg-gradient text-background rounded-none h-10 font-subheading uppercase tracking-widest text-[10px]">
+                <Button asChild className="w-full gold-bg-gradient text-white rounded-none h-10 font-subheading uppercase tracking-widest text-[9px] border-none">
                   <Link href="/get-quote" onClick={() => setMobileMenuOpen(false)}>Free Quote</Link>
                 </Button>
               </div>
