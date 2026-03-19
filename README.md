@@ -56,6 +56,13 @@ At **HOMEDREAMINTERIO**, we believe great interiors are more than beautiful room
 - **Precision**: Clean lines and consistent grids.
 - **Soul**: Thoughtful interactions that make digital navigation feel as tailored as our physical designs.
 
+## 📁 Project Structure
+
+- `src/app`: Next.js App Router pages (About, Services, Portfolio, etc.).
+- `src/components`: Reusable UI components and page sections.
+- `src/firebase`: Firebase SDK initialization and Firestore hooks.
+- `src/lib`: Utilities and image placeholder management.
+
 ## 📄 License
 
 This project is private and intended exclusively for HOMEDREAMINTERIO.
