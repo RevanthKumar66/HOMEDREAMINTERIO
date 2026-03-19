@@ -8,19 +8,19 @@ import Link from 'next/link';
 const services = [
   {
     title: "Living Room Design",
-    description: "Curated furniture, lighting, and textures that define your lifestyle.",
+    description: "Curated furniture, lighting, and textures that define your unique lifestyle.",
     icon: Sofa,
     price: "From ₹710/sqft"
   },
   {
     title: "Bedroom Interiors",
-    description: "Luxury wardrobes and ambient lighting for your sanctuary.",
+    description: "Luxury wardrobes and ambient lighting for your private sanctuary.",
     icon: Bed,
     price: "Custom Packages"
   },
   {
     title: "Modular Kitchen",
-    description: "Functional layouts with premium finishes and smart storage.",
+    description: "Functional layouts with premium finishes and smart storage solutions.",
     icon: ChefHat,
     price: "BWP Gurjan Plywood"
   },
@@ -32,13 +32,13 @@ const services = [
   },
   {
     title: "Bathroom Design",
-    description: "Modern fixtures, premium tile work, and spa-like aesthetics.",
+    description: "Modern fixtures, premium tile work, and spa-inspired aesthetics.",
     icon: Bath,
     price: "Turnkey Solutions"
   },
   {
     title: "Full Home Interiors",
-    description: "End-to-end design and execution for your entire residence.",
+    description: "End-to-end design and flawless execution for your entire residence.",
     icon: HomeIcon,
     price: "Best Price Guarantee"
   }
@@ -46,37 +46,37 @@ const services = [
 
 export function Services() {
   return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-4 md:px-8">
+    <section className="py-24 bg-secondary/30">
+      <div className="container mx-auto px-6 md:px-12">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
+          <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
           <h2 className="text-3xl md:text-4xl font-display text-foreground">Our Design Services</h2>
           <div className="w-12 h-px bg-accent-gold mx-auto" />
-          <p className="font-body text-foreground/60 text-sm leading-relaxed">
+          <p className="font-body text-foreground/70 text-sm leading-relaxed">
             Comprehensive interior solutions tailored to your lifestyle and budget, 
             delivering premium quality across Hyderabad.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, idx) => (
             <Card 
               key={idx} 
-              className="bg-secondary/20 border-border rounded-none hover:shadow-xl hover:border-accent-gold/40 transition-all group overflow-hidden"
+              className="bg-white border-border rounded-none hover:shadow-lg hover:border-accent-gold/30 transition-all group overflow-hidden"
             >
-              <CardContent className="p-10 space-y-6">
-                <div className="w-12 h-12 rounded-none bg-accent-gold/10 flex items-center justify-center group-hover:bg-accent-gold/20 transition-all duration-500">
-                  <service.icon className="w-6 h-6 text-accent-gold" />
+              <CardContent className="p-8 space-y-6">
+                <div className="w-10 h-10 rounded-none bg-accent-gold/5 flex items-center justify-center group-hover:bg-accent-gold/10 transition-all duration-500">
+                  <service.icon className="w-5 h-5 text-accent-gold" />
                 </div>
-                <div className="space-y-3">
-                  <h3 className="text-xl font-headline group-hover:text-accent-gold transition-colors">{service.title}</h3>
+                <div className="space-y-2">
+                  <h3 className="text-lg font-headline group-hover:text-accent-gold transition-colors">{service.title}</h3>
                   <p className="text-foreground/60 text-xs leading-relaxed">{service.description}</p>
                 </div>
-                <div className="pt-4 flex flex-col space-y-4">
+                <div className="pt-2 flex flex-col space-y-3">
                   <span className="font-subheading text-[9px] tracking-widest uppercase text-accent-gold font-bold">{service.price}</span>
                   <Link href="/services" className="font-subheading text-[9px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors inline-flex items-center group/link">
-                    Explore 
-                    <span className="ml-3 w-6 h-px bg-foreground/30 group-hover/link:bg-accent-gold group-hover/link:w-10 transition-all" />
+                    Explore Details
+                    <span className="ml-2 w-4 h-px bg-foreground/30 group-hover/link:bg-accent-gold group-hover/link:w-8 transition-all" />
                   </Link>
                 </div>
               </CardContent>

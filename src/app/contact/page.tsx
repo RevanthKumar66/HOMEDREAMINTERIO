@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -38,14 +37,14 @@ export default function ContactPage() {
       
       toast({
         title: "Message Sent",
-        description: "We've received your message and will get back to you shortly.",
+        description: "We've received your inquiry and will respond within 2 hours.",
       });
       setForm({ fullName: '', email: '', phoneNumber: '', area: '', message: '' });
     } catch (err: any) {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Something went wrong. Please try again later.",
+        description: "Submission failed. Please try again later.",
       });
     } finally {
       setLoading(false);
@@ -53,84 +52,72 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="pt-48 pb-24 relative overflow-hidden bg-[#0A0A08]">
-          <div className="container mx-auto px-4 md:px-8 relative z-10 text-center space-y-6">
-            <span className="font-subheading text-xs tracking-[0.4em] uppercase text-accent-gold">Get In Touch</span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display leading-[1.1]">
+        <section className="pt-40 pb-20 relative overflow-hidden bg-secondary/20 border-b border-border text-center">
+          <div className="container mx-auto px-6 space-y-4">
+            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Get In Touch</span>
+            <h1 className="text-4xl md:text-6xl font-display leading-[1.1] text-foreground">
               Start Your <br />
-              <span className="italic text-accent-gold-light">Journey With Us</span>
+              <span className="italic gold-text-gradient">Journey With Us</span>
             </h1>
           </div>
         </section>
 
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+        <section className="py-24">
+          <div className="container mx-auto px-6 md:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               {/* Contact Info */}
-              <div className="space-y-12">
-                <div className="space-y-4">
-                  <h2 className="text-4xl font-display">Visit Our Studio</h2>
-                  <p className="text-muted-foreground font-body leading-relaxed max-w-md">
-                    We'd love to host you at our creative hub in Nizampet. 
-                    Come explore materials, textures, and finished designs in person.
+              <div className="space-y-10">
+                <div className="space-y-3">
+                  <h2 className="text-3xl font-display text-foreground">Visit Our Studio</h2>
+                  <p className="text-foreground/60 font-body text-sm leading-relaxed max-w-sm">
+                    Host a consultation at our creative hub in Nizampet to explore finishes in person.
                   </p>
                 </div>
 
-                <div className="space-y-8">
-                  <div className="flex gap-6">
-                    <div className="w-12 h-12 rounded-full border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-accent-gold" />
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-xs uppercase tracking-widest text-accent-gold-light">Our Address</h4>
-                      <p className="text-muted-foreground font-body">RS Thirumala Enclave, Road No. 2, <br />Nizampet, Hyderabad 500090</p>
+                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Our Address</h4>
+                      <p className="text-foreground/70 text-xs font-body">RS Thirumala Enclave, Road No. 2, <br />Nizampet, Hyderabad 500090</p>
                     </div>
                   </div>
 
-                  <div className="flex gap-6">
-                    <div className="w-12 h-12 rounded-full border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-accent-gold" />
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-xs uppercase tracking-widest text-accent-gold-light">Call Us</h4>
-                      <a href="tel:09032456454" className="text-muted-foreground font-body hover:text-accent-gold transition-colors">090324 56454</a>
+                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Call Us</h4>
+                      <a href="tel:09032456454" className="text-foreground/70 text-xs font-body hover:text-accent-gold transition-colors">090324 56454</a>
                     </div>
                   </div>
 
-                  <div className="flex gap-6">
-                    <div className="w-12 h-12 rounded-full border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-accent-gold" />
+                  <div className="flex gap-4">
+                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-xs uppercase tracking-widest text-accent-gold-light">Email Us</h4>
-                      <a href="mailto:info@homedreaminterio.com" className="text-muted-foreground font-body hover:text-accent-gold transition-colors">info@homedreaminterio.com</a>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-6">
-                    <div className="w-12 h-12 rounded-full border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <Clock className="w-5 h-5 text-accent-gold" />
-                    </div>
-                    <div className="space-y-1">
-                      <h4 className="font-subheading text-xs uppercase tracking-widest text-accent-gold-light">Studio Hours</h4>
-                      <p className="text-muted-foreground font-body">Mon - Sat: 10:00 AM - 08:00 PM <br />Sunday: By Appointment Only</p>
+                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Email Us</h4>
+                      <a href="mailto:info@homedreaminterio.com" className="text-foreground/70 text-xs font-body hover:text-accent-gold transition-colors">info@homedreaminterio.com</a>
                     </div>
                   </div>
                 </div>
 
-                {/* Map Placeholder */}
-                <div className="aspect-video bg-white/5 border border-white/5 relative group overflow-hidden">
+                <div className="aspect-video bg-white border border-border relative group overflow-hidden shadow-sm">
                   <img 
                     src="https://picsum.photos/seed/map/800/450" 
                     alt="Map" 
-                    className="w-full h-full object-cover grayscale opacity-40 group-hover:scale-105 transition-all duration-1000"
+                    className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-all duration-1000"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <Button variant="outline" className="border-accent-gold text-accent-gold rounded-none font-subheading uppercase tracking-widest text-xs h-10 px-6 backdrop-blur-sm bg-background/20">
+                    <Button variant="outline" className="border-accent-gold text-accent-gold rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-6 backdrop-blur-sm bg-white/20">
                       <a href="https://maps.google.com" target="_blank">Get Directions</a>
                     </Button>
                   </div>
@@ -138,63 +125,53 @@ export default function ContactPage() {
               </div>
 
               {/* Contact Form */}
-              <div className="bg-secondary/20 p-10 border border-white/5 rounded-none space-y-8">
-                <div className="space-y-2">
-                  <h3 className="text-3xl font-display">Send a Message</h3>
-                  <p className="text-muted-foreground text-sm font-body">Expected response time: Under 2 hours.</p>
+              <div className="bg-white p-10 border border-border rounded-none shadow-sm space-y-8">
+                <div className="space-y-1">
+                  <h3 className="text-2xl font-display text-foreground">Send a Message</h3>
+                  <p className="text-foreground/40 text-[10px] uppercase tracking-widest font-subheading font-bold">Average response: 2 hours</p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest text-muted-foreground font-subheading">Full Name</Label>
+                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Full Name</Label>
                         <Input 
                           value={form.fullName}
                           onChange={e => setForm({...form, fullName: e.target.value})}
-                          className="bg-background border-white/10 rounded-none h-12 font-body" 
+                          className="bg-secondary/20 border-border rounded-none h-11 text-xs font-body focus:bg-white" 
                           required 
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest text-muted-foreground font-subheading">Phone Number</Label>
+                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Phone Number</Label>
                         <Input 
                           value={form.phoneNumber}
                           onChange={e => setForm({...form, phoneNumber: e.target.value})}
-                          className="bg-background border-white/10 rounded-none h-12 font-body" 
+                          className="bg-secondary/20 border-border rounded-none h-11 text-xs font-body focus:bg-white" 
                           required 
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest text-muted-foreground font-subheading">Email Address</Label>
-                      <Input 
-                        type="email"
-                        value={form.email}
-                        onChange={e => setForm({...form, email: e.target.value})}
-                        className="bg-background border-white/10 rounded-none h-12 font-body" 
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest text-muted-foreground font-subheading">Locality / Area</Label>
+                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Locality / Area</Label>
                       <Input 
                         placeholder="e.g. Gachibowli, Hyderabad"
                         value={form.area}
                         onChange={e => setForm({...form, area: e.target.value})}
-                        className="bg-background border-white/10 rounded-none h-12 font-body" 
+                        className="bg-secondary/20 border-border rounded-none h-11 text-xs font-body focus:bg-white" 
                         required 
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest text-muted-foreground font-subheading">Message</Label>
+                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Message</Label>
                       <Textarea 
                         placeholder="Tell us about your project..."
                         value={form.message}
                         onChange={e => setForm({...form, message: e.target.value})}
-                        className="bg-background border-white/10 rounded-none h-32 font-body" 
+                        className="bg-secondary/20 border-border rounded-none h-24 text-xs font-body focus:bg-white" 
                         required 
                       />
                     </div>
@@ -203,9 +180,9 @@ export default function ContactPage() {
                   <Button 
                     type="submit" 
                     disabled={loading}
-                    className="w-full gold-bg-gradient text-background rounded-none h-14 font-subheading uppercase tracking-widest text-xs border-none"
+                    className="w-full gold-bg-gradient text-white rounded-none h-12 font-subheading uppercase tracking-widest text-[10px] border-none shadow-md"
                   >
-                    {loading ? <Loader2 className="animate-spin" /> : <>Send Message <Send className="ml-2 w-4 h-4" /></>}
+                    {loading ? <Loader2 className="animate-spin" /> : <>Send Message <Send className="ml-2 w-3 h-3" /></>}
                   </Button>
                 </form>
               </div>

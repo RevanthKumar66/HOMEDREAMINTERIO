@@ -33,10 +33,10 @@ export function Navbar() {
         isScrolled ? "luxury-glass h-16 shadow-sm" : "bg-transparent"
       )}
     >
-      <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
+      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex flex-col group">
-          <span className="font-display text-base tracking-tight text-foreground group-hover:text-accent-gold transition-colors">
+          <span className="font-display text-base tracking-tight text-foreground group-hover:text-accent-gold transition-colors font-bold uppercase">
             HOMEDREAMINTERIO
           </span>
           <span className="font-subheading text-[7px] tracking-[0.3em] uppercase text-accent-gold font-bold">
@@ -50,7 +50,7 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="font-subheading text-[10px] tracking-widest uppercase text-foreground/80 hover:text-accent-gold transition-colors relative py-1"
+              className="font-subheading text-[10px] tracking-widest uppercase text-foreground/70 hover:text-accent-gold transition-colors font-bold relative py-1"
             >
               {link.name}
             </Link>
@@ -59,11 +59,11 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="hidden lg:flex items-center space-x-6">
-          <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors">
+          <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors font-bold">
             <Phone className="w-3 h-3 text-accent-gold" />
             <span>090324 56454</span>
           </a>
-          <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-6 border-none">
+          <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-6 border-none shadow-md">
             <Link href="/get-quote">Get Free Quote</Link>
           </Button>
         </div>
@@ -78,20 +78,20 @@ export function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="absolute top-16 right-4 w-52 bg-white border border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden">
+          <div className="absolute top-full right-6 w-52 bg-white border border-border shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden">
             <div className="flex flex-col">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-6 py-4 font-subheading text-[10px] uppercase tracking-widest text-foreground hover:bg-secondary hover:text-accent-gold transition-all"
+                  className="px-6 py-4 font-subheading text-[10px] uppercase tracking-widest text-foreground/80 hover:bg-secondary hover:text-accent-gold transition-all font-bold border-b border-border/50 last:border-0"
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="p-6 bg-secondary/30 border-t border-border space-y-4">
-                <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading uppercase tracking-widest">
+              <div className="p-6 bg-secondary/30 space-y-4">
+                <a href="tel:09032456454" className="flex items-center space-x-2 text-[10px] font-subheading uppercase tracking-widest font-bold">
                   <Phone className="w-3 h-3 text-accent-gold" />
                   <span>090324 56454</span>
                 </a>

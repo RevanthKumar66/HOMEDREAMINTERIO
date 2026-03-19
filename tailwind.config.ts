@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -44,9 +43,9 @@ export default {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
-          gold: '#C9A96E',
-          'gold-light': '#E8C98A',
-          'gold-dark': '#A67C45',
+          gold: '#99753D',
+          'gold-light': '#B89355',
+          'gold-dark': '#7A5C2E',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -103,7 +102,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        marquee: 'marquee 30s linear infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
   },
