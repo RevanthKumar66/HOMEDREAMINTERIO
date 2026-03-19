@@ -46,13 +46,13 @@ const services = [
 
 export function Services() {
   return (
-    <section className="py-24 bg-secondary/30">
+    <section className="py-20 bg-secondary/20">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
-          <h2 className="text-3xl md:text-4xl font-display text-foreground">Our Design Services</h2>
-          <div className="w-12 h-px bg-accent-gold mx-auto" />
-          <p className="font-body text-foreground/70 text-sm leading-relaxed">
+        <div className="text-center max-w-xl mx-auto mb-12 space-y-4">
+          <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
+          <h2 className="text-2xl md:text-3xl font-display text-foreground">Our Design Services</h2>
+          <div className="w-10 h-px bg-accent-gold mx-auto" />
+          <p className="font-body text-foreground/70 text-xs leading-relaxed">
             Comprehensive interior solutions tailored to your lifestyle and budget, 
             delivering premium quality across Hyderabad.
           </p>
@@ -62,21 +62,21 @@ export function Services() {
           {services.map((service, idx) => (
             <Card 
               key={idx} 
-              className="bg-white border-border rounded-none hover:shadow-lg hover:border-accent-gold/30 transition-all group overflow-hidden"
+              className="bg-white border-border rounded-none hover:shadow-md hover:border-accent-gold/20 transition-all group overflow-hidden"
             >
-              <CardContent className="p-8 space-y-6">
-                <div className="w-10 h-10 rounded-none bg-accent-gold/5 flex items-center justify-center group-hover:bg-accent-gold/10 transition-all duration-500">
-                  <service.icon className="w-5 h-5 text-accent-gold" />
+              <CardContent className="p-6 space-y-5">
+                <div className="w-8 h-8 rounded-none bg-accent-gold/5 flex items-center justify-center group-hover:bg-accent-gold/10 transition-all duration-500">
+                  <service.icon className="w-4 h-4 text-accent-gold" />
                 </div>
-                <div className="space-y-2">
-                  <h3 className="text-lg font-headline group-hover:text-accent-gold transition-colors">{service.title}</h3>
-                  <p className="text-foreground/60 text-xs leading-relaxed">{service.description}</p>
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-headline group-hover:text-accent-gold transition-colors">{service.title}</h3>
+                  <p className="text-foreground/60 text-[11px] leading-relaxed">{service.description}</p>
                 </div>
-                <div className="pt-2 flex flex-col space-y-3">
-                  <span className="font-subheading text-[9px] tracking-widest uppercase text-accent-gold font-bold">{service.price}</span>
-                  <Link href="/services" className="font-subheading text-[9px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors inline-flex items-center group/link">
+                <div className="pt-2 flex flex-col space-y-2">
+                  <span className="font-subheading text-[8px] tracking-widest uppercase text-accent-gold font-bold">{service.price}</span>
+                  <Link href="/services" className="font-subheading text-[8px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors inline-flex items-center group/link">
                     Explore Details
-                    <span className="ml-2 w-4 h-px bg-foreground/30 group-hover/link:bg-accent-gold group-hover/link:w-8 transition-all" />
+                    <span className="ml-1.5 w-3 h-px bg-foreground/30 group-hover/link:bg-accent-gold group-hover/link:w-6 transition-all" />
                   </Link>
                 </div>
               </CardContent>

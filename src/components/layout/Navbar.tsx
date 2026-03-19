@@ -39,7 +39,7 @@ export function Navbar() {
           <span className="font-display text-sm tracking-tight text-foreground group-hover:text-accent-gold-dark transition-colors font-bold uppercase">
             HOMEDREAMINTERIO
           </span>
-          <span className="font-subheading text-[6px] tracking-[0.3em] uppercase text-accent-gold-dark font-bold">
+          <span className="font-subheading text-[6px] tracking-[0.3em] uppercase text-accent-gold font-bold">
             We Adopt Your Needs
           </span>
         </Link>
@@ -50,7 +50,7 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="font-subheading text-[9px] tracking-widest uppercase text-foreground/70 hover:text-accent-gold-dark transition-colors font-bold relative py-1"
+              className="font-subheading text-[9px] tracking-widest uppercase text-foreground/70 hover:text-accent-gold transition-colors font-bold relative py-1"
             >
               {link.name}
             </Link>
@@ -59,8 +59,8 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="hidden lg:flex items-center space-x-6">
-          <a href="tel:09032456454" className="flex items-center space-x-2 text-[9px] font-subheading tracking-widest uppercase hover:text-accent-gold-dark transition-colors font-bold">
-            <Phone className="w-2.5 h-2.5 text-accent-gold-dark" />
+          <a href="tel:09032456454" className="flex items-center space-x-2 text-[9px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors font-bold">
+            <Phone className="w-2.5 h-2.5 text-accent-gold" />
             <span>090324 56454</span>
           </a>
           <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-5 border-none shadow-sm">
@@ -70,13 +70,13 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-foreground hover:text-accent-gold-dark transition-colors p-2 z-50"
+          className="lg:hidden text-foreground hover:text-accent-gold transition-colors p-2 z-50"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
-        {/* Mobile Dropdown Menu - Compact Card */}
+        {/* Mobile Dropdown Menu - Small Card Container */}
         {mobileMenuOpen && (
           <div className="absolute top-14 right-6 w-48 bg-white border border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden z-40">
             <div className="flex flex-col">
@@ -85,14 +85,14 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-5 py-3 font-subheading text-[9px] uppercase tracking-widest text-foreground/80 hover:bg-secondary hover:text-accent-gold-dark transition-all font-bold border-b border-border/50 last:border-0"
+                  className="px-5 py-3 font-subheading text-[9px] uppercase tracking-widest text-foreground/80 hover:bg-secondary hover:text-accent-gold transition-all font-bold border-b border-border/50 last:border-0"
                 >
                   {link.name}
                 </Link>
               ))}
               <div className="p-5 bg-secondary/30 space-y-3">
                 <a href="tel:09032456454" className="flex items-center space-x-2 text-[8px] font-subheading uppercase tracking-widest font-bold">
-                  <Phone className="w-2.5 h-2.5 text-accent-gold-dark" />
+                  <Phone className="w-2.5 h-2.5 text-accent-gold" />
                   <span>090324 56454</span>
                 </a>
                 <Button asChild className="w-full gold-bg-gradient text-white rounded-none h-8 font-subheading uppercase tracking-widest text-[8px] border-none">

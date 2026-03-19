@@ -15,54 +15,59 @@ export default function Home() {
         <Hero />
         <TrustBar />
         
-        {/* Philosophy Section */}
-        <section className="py-24 bg-white overflow-hidden">
+        {/* Philosophy Section - Balanced and Minimal */}
+        <section className="py-20 bg-white">
           <div className="container mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="relative group">
-                <div className="absolute -inset-4 border border-accent-gold/10 scale-95 group-hover:scale-100 transition-transform duration-1000" />
-                <img 
-                  src="https://picsum.photos/seed/about-main/800/1000" 
-                  alt="Philosophy" 
-                  className="w-full h-auto brightness-105 transition-all duration-1000"
-                />
-                <div className="absolute -bottom-6 -right-6 bg-white border border-border p-6 shadow-xl">
-                  <span className="font-display text-4xl gold-text-gradient">4.9</span>
-                  <div className="font-subheading text-[8px] tracking-[0.3em] uppercase text-foreground/50 font-bold mt-1">Google Verified</div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+              {/* Left Side: Controlled Image Size */}
+              <div className="flex justify-center lg:justify-end order-2 lg:order-1">
+                <div className="relative w-full max-w-[420px] aspect-[4/5] group">
+                  <div className="absolute -inset-2 border border-accent-gold/20 scale-95 group-hover:scale-100 transition-transform duration-1000" />
+                  <img 
+                    src="https://picsum.photos/seed/philosophy-minimal/800/1000" 
+                    alt="Interior Design Philosophy" 
+                    className="w-full h-full object-cover brightness-[1.02] transition-all duration-1000"
+                    data-ai-hint="minimal interior"
+                  />
+                  <div className="absolute -bottom-4 -right-4 bg-white border border-border p-4 shadow-lg">
+                    <span className="font-display text-3xl gold-text-gradient">4.9</span>
+                    <div className="font-subheading text-[7px] tracking-[0.2em] uppercase text-foreground/50 font-bold mt-0.5">Google Verified</div>
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-6 lg:pl-12">
-                <div className="space-y-4">
-                  <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Philosophy</span>
-                  <h2 className="text-3xl md:text-5xl font-display leading-tight text-foreground">
+              {/* Right Side: Text Content */}
+              <div className="space-y-5 lg:pr-12 order-1 lg:order-2">
+                <div className="space-y-3">
+                  <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">Philosophy</span>
+                  <h2 className="text-2xl md:text-4xl font-display leading-tight text-foreground">
                     Turning Spaces Into <br /><span className="italic gold-text-gradient">Soulful Experiences</span>
                   </h2>
-                  <div className="w-12 h-px bg-accent-gold" />
-                  <p className="text-foreground/70 text-sm font-body leading-relaxed max-w-lg">
+                  <div className="w-10 h-px bg-accent-gold" />
+                  <p className="text-foreground/70 text-[13px] font-body leading-relaxed max-w-md">
                     At HOMEDREAMINTERIO, we believe great interiors are more than
                     beautiful rooms — they are expressions of the people who live in them.
                     We listen first, design second, and deliver with absolute precision.
                   </p>
                 </div>
 
-                <ul className="space-y-3 font-subheading text-[10px] tracking-[0.2em] uppercase text-foreground/70">
+                <ul className="space-y-2.5 font-subheading text-[9px] tracking-[0.15em] uppercase text-foreground/70 font-bold">
                   <li className="flex items-center space-x-3">
-                    <span className="w-5 h-px bg-accent-gold" />
+                    <span className="w-4 h-px bg-accent-gold" />
                     <span>Personalized Consultation</span>
                   </li>
                   <li className="flex items-center space-x-3">
-                    <span className="w-5 h-px bg-accent-gold" />
+                    <span className="w-4 h-px bg-accent-gold" />
                     <span>Transparent Pricing Model</span>
                   </li>
                   <li className="flex items-center space-x-3">
-                    <span className="w-5 h-px bg-accent-gold" />
+                    <span className="w-4 h-px bg-accent-gold" />
                     <span>Guaranteed Timely Delivery</span>
                   </li>
                 </ul>
 
-                <div className="pt-4">
-                  <Link href="/about" className="font-accent text-2xl text-accent-gold hover:text-accent-gold-dark transition-colors">
+                <div className="pt-2">
+                  <Link href="/about" className="font-accent text-xl text-accent-gold hover:text-accent-gold-dark transition-colors">
                     Our Story
                   </Link>
                 </div>
@@ -74,20 +79,20 @@ export default function Home() {
         <Services />
         <PortfolioGrid />
 
-        {/* CTA Banner */}
-        <section className="py-24 gold-bg-gradient relative overflow-hidden">
+        {/* CTA Banner - Minimalized */}
+        <section className="py-20 gold-bg-gradient relative overflow-hidden">
           <div className="absolute inset-0 bg-black/10" />
-          <div className="container mx-auto px-6 text-center text-white space-y-8 relative z-10">
-            <h2 className="text-4xl md:text-5xl font-display">Transform Your Home</h2>
-            <p className="font-body text-sm md:text-base max-w-xl mx-auto opacity-90 leading-relaxed">
+          <div className="container mx-auto px-6 text-center text-white space-y-6 relative z-10">
+            <h2 className="text-3xl md:text-4xl font-display">Transform Your Home</h2>
+            <p className="font-body text-xs md:text-sm max-w-lg mx-auto opacity-90 leading-relaxed">
               Book a FREE in-home consultation with our senior designers. 
               No obligations, just inspiration for your dream space.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 pt-4">
-              <Button asChild className="bg-white text-foreground hover:bg-secondary rounded-none h-12 px-10 font-subheading uppercase tracking-widest text-[10px] border-none shadow-lg">
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
+              <Button asChild className="bg-white text-foreground hover:bg-secondary rounded-none h-10 px-8 font-subheading uppercase tracking-widest text-[9px] border-none shadow-md">
                 <Link href="/get-quote">Free Consultation</Link>
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-white/10 rounded-none h-12 px-10 font-subheading uppercase tracking-widest text-[10px] bg-transparent">
+              <Button variant="outline" className="border-white text-white hover:bg-white/10 rounded-none h-10 px-8 font-subheading uppercase tracking-widest text-[9px] bg-transparent">
                 <a href="tel:09032456454">Call Us Now</a>
               </Button>
             </div>

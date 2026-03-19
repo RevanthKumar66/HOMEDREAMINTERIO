@@ -43,9 +43,9 @@ export default {
         accent: {
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
-          gold: '#8A652E',
-          'gold-light': '#99753D',
-          'gold-dark': '#63471D',
+          gold: '#99753D',
+          'gold-light': '#B38D52',
+          'gold-dark': '#7A5B2E',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',

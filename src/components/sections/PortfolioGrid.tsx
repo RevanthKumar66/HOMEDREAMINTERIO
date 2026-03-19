@@ -18,19 +18,19 @@ const portfolioItems = [
 
 export function PortfolioGrid() {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-20 bg-background">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="space-y-3 max-w-xl">
-            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Curated</span>
-            <h2 className="text-3xl md:text-4xl font-display text-foreground">Featured Portfolio</h2>
-            <div className="w-12 h-px bg-accent-gold" />
-            <p className="font-body text-foreground/60 text-sm">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="space-y-3 max-w-lg">
+            <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">Curated</span>
+            <h2 className="text-2xl md:text-3xl font-display text-foreground">Featured Portfolio</h2>
+            <div className="w-10 h-px bg-accent-gold" />
+            <p className="font-body text-foreground/60 text-xs">
               Over 500+ projects completed across Hyderabad — each one uniquely crafted 
               to match our clients&apos; vision.
             </p>
           </div>
-          <Button asChild variant="outline" className="border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-8 transition-all">
+          <Button asChild variant="outline" className="border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-6 transition-all">
             <Link href="/portfolio">Full Gallery</Link>
           </Button>
         </div>
@@ -52,17 +52,17 @@ export function PortfolioGrid() {
                   fill
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 flex flex-col justify-end p-6">
-                  <span className="font-subheading text-[8px] tracking-[0.3em] uppercase text-accent-gold mb-1 translate-y-2 group-hover:translate-y-0 transition-all duration-700">
+                <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700 flex flex-col justify-end p-5">
+                  <span className="font-subheading text-[7px] tracking-[0.2em] uppercase text-accent-gold mb-1 translate-y-2 group-hover:translate-y-0 transition-all duration-700">
                     {item.category}
                   </span>
-                  <h3 className="text-lg font-display text-white translate-y-2 group-hover:translate-y-0 transition-all duration-700 delay-100">
+                  <h3 className="text-base font-display text-white translate-y-2 group-hover:translate-y-0 transition-all duration-700 delay-100">
                     {item.title}
                   </h3>
                   <Link 
                     href="/portfolio" 
-                    className="mt-3 text-[8px] font-subheading uppercase tracking-widest text-accent-gold-light border-b border-accent-gold/40 w-fit opacity-0 group-hover:opacity-100 transition-all duration-1000 delay-200"
+                    className="mt-2 text-[7px] font-subheading uppercase tracking-widest text-accent-gold-light border-b border-accent-gold/30 w-fit opacity-0 group-hover:opacity-100 transition-all duration-1000 delay-200"
                   >
                     View Project
                   </Link>
