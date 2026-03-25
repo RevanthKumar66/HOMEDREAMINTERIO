@@ -81,6 +81,12 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6 text-[9px] font-subheading tracking-[0.2em] uppercase text-foreground/30 font-bold">
           <p>© 2024 HOMEDREAMINTERIO. ALL RIGHTS RESERVED.</p>
+          <div className="flex items-center gap-3">
+            <p>Developed and Coded by <span className="text-foreground/60 transition-colors hover:text-accent-gold cursor-pointer">Tekloria Solutions</span></p>
+            <div className="w-6 h-6 rounded-none overflow-hidden transition-all">
+              <img src="/Logo.png" alt="Tekloria Solutions" className="w-full h-full object-contain" />
+            </div>
+          </div>
           <p>DESIGNED IN HYDERABAD</p>
         </div>
       </div>

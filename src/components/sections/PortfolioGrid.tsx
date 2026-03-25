@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { useInView } from '@/hooks/use-in-view';
+import { cn } from '@/lib/utils';
 
 const portfolioItems = [
   { id: '1', title: 'Modern Zen Living',     category: 'Living Room',     src: '/Living Room.jpg' },
@@ -17,20 +19,21 @@ const portfolioItems = [
 
 export function PortfolioGrid() {
   const [hovered, setHovered] = useState<string | null>(null);
+  const [gridRef, isInView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-10 bg-background overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-3 max-w-lg">
+          <div className="space-y-3 max-w-lg animate-in fade-in slide-in-from-left duration-1000">
             <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">
               Curated
             </span>
             <h2 className="text-2xl md:text-3xl font-display text-foreground">Featured Portfolio</h2>
             <div className="w-10 h-px bg-accent-gold" />
-            <p className="font-body text-foreground/60 text-xs">
+            <p className="font-body text-foreground/60 text-xs text-pretty">
               Over 500+ projects completed across Hyderabad — each one uniquely crafted
               to match our clients&apos; vision.
             </p>
@@ -38,20 +41,29 @@ export function PortfolioGrid() {
           <Button
             asChild
             variant="outline"
-            className="border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-6 transition-all"
+            className="animate-in fade-in slide-in-from-right duration-1000 border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-6 transition-all"
           >
             <Link href="/portfolio">Full Gallery</Link>
           </Button>
         </div>
 
-        {/* Uniform Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {portfolioItems.map((item) => (
+        {/* Uniform Grid with scroll animation */}
+        <div 
+          ref={gridRef as React.RefObject<HTMLDivElement>}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
+        >
+          {portfolioItems.map((item, index) => (
             <div
               key={item.id}
               onMouseEnter={() => setHovered(item.id)}
               onMouseLeave={() => setHovered(null)}
-              className="relative group overflow-hidden aspect-square cursor-pointer"
+              className={cn(
+                "relative group overflow-hidden aspect-square cursor-pointer transition-all duration-700",
+                isInView 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-12"
+              )}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Image */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,7 +102,7 @@ export function PortfolioGrid() {
         </div>
 
         {/* Bottom CTA strip */}
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <div className="mt-8 flex items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom duration-1000 delay-500 fill-mode-both">
           <div className="h-px bg-border flex-1" />
           <Link
             href="/portfolio"

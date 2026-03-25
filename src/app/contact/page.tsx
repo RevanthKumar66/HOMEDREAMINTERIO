@@ -56,86 +56,100 @@ export default function ContactPage() {
       <Navbar />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="pt-40 pb-20 relative overflow-hidden bg-secondary/20 border-b border-border text-center">
-          <div className="container mx-auto px-6 space-y-4">
-            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Get In Touch</span>
-            <h1 className="text-4xl md:text-6xl font-display leading-[1.1] text-foreground">
+        <section className="pt-32 pb-12 md:pt-40 md:pb-20 relative overflow-hidden flex flex-col justify-center min-h-[40vh] md:min-h-[50vh] border-b border-border">
+          {/* Background Image Layer */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="/Contact us.jpg" 
+              alt="Contact Us" 
+              className="w-full h-full object-cover animate-in fade-in duration-1000 scale-105"
+            />
+            {/* Dark Scrim */}
+            <div className="absolute inset-0 bg-black/60 animate-in fade-in duration-1000" />
+            
+            {/* Gold Gradient Tint */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+
+            {/* Bottom Vignette */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent animate-in fade-in duration-1000 delay-500" />
+          </div>
+
+          <div className="container mx-auto px-6 relative z-10 text-center space-y-4">
+            <span className="animate-in fade-in slide-in-from-bottom duration-1000 delay-200 fill-mode-both font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold drop-shadow-sm">Get In Touch</span>
+            <h1 className="animate-in fade-in slide-in-from-bottom duration-1000 delay-300 fill-mode-both text-3xl sm:text-4xl md:text-6xl font-display leading-[1.1] text-white drop-shadow-lg">
               Start Your <br />
-              <span className="italic gold-text-gradient">Journey With Us</span>
+              <span className="italic gold-text-gradient drop-shadow-none">Journey With Us</span>
             </h1>
           </div>
         </section>
 
-        <section className="py-24">
-          <div className="container mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-              {/* Contact Info */}
-              <div className="space-y-10">
-                <div className="space-y-3">
-                  <h2 className="text-3xl font-display text-foreground">Visit Our Studio</h2>
-                  <p className="text-foreground/60 font-body text-sm leading-relaxed max-w-sm">
-                    Host a consultation at our creative hub in Nizampet to explore finishes in person.
-                  </p>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <MapPin className="w-4 h-4 text-accent-gold" />
+        <section className="py-12">
+          <div className="container mx-auto px-6 md:px-12 max-w-7xl">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.8fr_1fr] gap-8 items-stretch">
+              {/* Left Column: Info + Map (65%) */}
+              <div className="flex flex-col gap-8 h-full">
+                {/* Contact Info Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 bg-white p-6 border border-border shadow-sm">
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <MapPin className="w-3.5 h-3.5 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Our Address</h4>
-                      <p className="text-foreground/70 text-xs font-body">RS Thirumala Enclave, Road No. 2, <br />Nizampet, Hyderabad 500090</p>
+                      <h4 className="font-subheading text-[8px] uppercase tracking-widest text-accent-gold font-bold">Address</h4>
+                      <p className="text-foreground/70 text-[10px] font-body">RS Thirumala Enclave, Road No. 2, Nizampet, Hyderabad 500090</p>
                     </div>
                   </div>
 
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <Phone className="w-4 h-4 text-accent-gold" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <Phone className="w-3.5 h-3.5 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Call Us</h4>
-                      <a href="tel:09032456454" className="text-foreground/70 text-xs font-body hover:text-accent-gold transition-colors">090324 56454</a>
+                      <h4 className="font-subheading text-[8px] uppercase tracking-widest text-accent-gold font-bold">Call Us</h4>
+                      <a href="tel:09032456454" className="text-foreground/70 text-[10px] font-body hover:text-accent-gold transition-colors">090324 56454</a>
                     </div>
                   </div>
 
-                  <div className="flex gap-4">
-                    <div className="w-10 h-10 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4 text-accent-gold" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-8 h-8 rounded-none border border-accent-gold/20 flex items-center justify-center shrink-0">
+                      <Mail className="w-3.5 h-3.5 text-accent-gold" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-subheading text-[9px] uppercase tracking-widest text-accent-gold font-bold">Email Us</h4>
-                      <a href="mailto:info@homedreaminterio.com" className="text-foreground/70 text-xs font-body hover:text-accent-gold transition-colors">info@homedreaminterio.com</a>
+                      <h4 className="font-subheading text-[8px] uppercase tracking-widest text-accent-gold font-bold">Email Us</h4>
+                      <a href="mailto:info@homedreaminterio.com" className="text-foreground/70 text-[10px] font-body hover:text-accent-gold transition-colors">info@homedreaminterio.com</a>
                     </div>
                   </div>
                 </div>
 
-                <div className="aspect-video bg-white border border-border relative group overflow-hidden shadow-sm">
-                  <img 
-                    src="https://picsum.photos/seed/map/800/450" 
-                    alt="Map" 
-                    className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-all duration-1000"
+                {/* Expanded Map Card */}
+                <div className="flex-grow bg-white border border-border shadow-sm relative overflow-hidden group min-h-[400px]">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.1501!2d78.3792!3d17.5144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb8fd2929e0adb%3A0xc0d080e2270529d!2sRS%20Thirumala%20Enclave%2C%20Nizampet%2C%20Hyderabad%2C%20Telangana%20500090!5e0!3m2!1sen!2sin!4v1711310000000!5m2!1sen!2sin"
+                    className="w-full h-full border-0 grayscale-[0.1]"
+                    allowFullScreen={true}
+                    loading="lazy" 
+                    referrerPolicy="no-referrer-when-downgrade"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Button variant="outline" className="border-accent-gold text-accent-gold rounded-none font-subheading uppercase tracking-widest text-[9px] h-9 px-6 backdrop-blur-sm bg-white/20">
-                      <a href="https://maps.google.com" target="_blank">Get Directions</a>
-                    </Button>
+                  <div className="absolute top-4 left-4 z-10 pointer-events-none">
+                    <div className="bg-white/90 backdrop-blur-sm border border-accent-gold/40 px-3 py-1.5 text-[8px] font-subheading uppercase tracking-[0.2em] font-bold text-accent-gold shadow-sm">
+                      Our Nizampet Studio
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Contact Form */}
-              <div className="bg-white p-10 border border-border rounded-none shadow-sm space-y-8">
-                <div className="space-y-1">
-                  <h3 className="text-2xl font-display text-foreground">Send a Message</h3>
-                  <p className="text-foreground/40 text-[10px] uppercase tracking-widest font-subheading font-bold">Average response: 2 hours</p>
-                </div>
+              {/* Right Column: Contact Form (35%) */}
+              <div className="w-full bg-white p-8 border border-border shadow-sm flex flex-col justify-between">
+                <div className="space-y-6">
+                  <div className="space-y-1">
+                    <h3 className="text-2xl font-display text-foreground">Send a Message</h3>
+                    <p className="text-foreground/40 text-[9px] uppercase tracking-widest font-subheading font-bold">Avg response: 2 hours</p>
+                  </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Full Name</Label>
+                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold px-1">Full Name</Label>
                         <Input 
                           value={form.fullName}
                           onChange={e => setForm({...form, fullName: e.target.value})}
@@ -144,7 +158,7 @@ export default function ContactPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Phone Number</Label>
+                        <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold px-1">Phone Number</Label>
                         <Input 
                           value={form.phoneNumber}
                           onChange={e => setForm({...form, phoneNumber: e.target.value})}
@@ -155,7 +169,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Locality / Area</Label>
+                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold px-1">Locality / Area</Label>
                       <Input 
                         placeholder="e.g. Gachibowli, Hyderabad"
                         value={form.area}
@@ -166,7 +180,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold">Message</Label>
+                      <Label className="text-[10px] uppercase tracking-widest text-foreground/50 font-bold px-1">Message</Label>
                       <Textarea 
                         placeholder="Tell us about your project..."
                         value={form.message}
@@ -175,16 +189,16 @@ export default function ContactPage() {
                         required 
                       />
                     </div>
-                  </div>
 
-                  <Button 
-                    type="submit" 
-                    disabled={loading}
-                    className="w-full gold-bg-gradient text-white rounded-none h-12 font-subheading uppercase tracking-widest text-[10px] border-none shadow-md"
-                  >
-                    {loading ? <Loader2 className="animate-spin" /> : <>Send Message <Send className="ml-2 w-3 h-3" /></>}
-                  </Button>
-                </form>
+                    <Button 
+                      type="submit" 
+                      disabled={loading}
+                      className="w-full gold-bg-gradient text-white rounded-none h-12 font-subheading uppercase tracking-widest text-[10px] border-none shadow-md mt-4"
+                    >
+                      {loading ? <Loader2 className="animate-spin" /> : <>Send Message <Send className="ml-2 w-3 h-3" /></>}
+                    </Button>
+                  </form>
+                </div>
               </div>
             </div>
           </div>

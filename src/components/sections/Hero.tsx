@@ -12,19 +12,19 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[90vh] w-full overflow-hidden flex flex-col justify-center pt-32 pb-24">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
+      {/* Background Image Layer */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
-          src={heroImg?.imageUrl || ''}
-          alt={heroImg?.description || 'Luxury Interior'}
+          src="/Home Page hero section image.png"
+          alt="Luxury Interior"
           fill
-          className="object-cover"
+          className="object-cover animate-in fade-in zoom-out-110 duration-1000 fill-mode-both"
           priority
         />
         {/* Dark scrim from left → transparent — makes text readable, image untouched on right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent animate-in fade-in duration-1000" />
         {/* Subtle bottom vignette for depth */}
-        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/60 to-transparent animate-in fade-in duration-1000 delay-500" />
       </div>
 
       {/* Content */}

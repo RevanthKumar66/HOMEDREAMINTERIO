@@ -17,7 +17,7 @@ export default function Home() {
         <TrustBar />
         
         {/* Philosophy Section */}
-        <section className="py-12 md:py-16 bg-white">
+        <section className="py-10 md:py-12 bg-white">
           <div className="container mx-auto px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
 
@@ -93,7 +93,7 @@ export default function Home() {
         <Testimonials />
 
         {/* CTA Banner */}
-        <section className="py-20 relative overflow-hidden">
+        <section className="py-12 relative overflow-hidden">
           {/* Background Image */}
           <img
             src="/CTA Section Background image.png"
@@ -104,7 +104,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/55" />
           <div className="absolute inset-0 gold-bg-gradient opacity-60" />
           <div className="container mx-auto px-6 text-center text-white space-y-6 relative z-10">
-            <h2 className="text-3xl md:text-4xl font-display">Transform Your Home</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display">Transform Your Home</h2>
             <p className="font-body text-xs md:text-sm max-w-lg mx-auto opacity-90 leading-relaxed">
               Book a FREE in-home consultation with our senior designers. 
               No obligations, just inspiration for your dream space.

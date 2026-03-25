@@ -1,10 +1,10 @@
-
 "use client";
 
 import React from 'react';
 import { Sofa, Bed, ChefHat, Tv, Bath, Home as HomeIcon } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
+import { useInView } from '@/hooks/use-in-view';
+import { cn } from '@/lib/utils';
 
 const services = [
   {
@@ -58,27 +58,39 @@ const services = [
 ];
 
 export function Services() {
+  const [ref, isInView] = useInView({ threshold: 0.1, triggerOnce: true });
+
   return (
-    <section className="py-20 bg-secondary/20">
+    <section id="services" className="py-12 md:py-16 bg-white overflow-hidden relative">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center max-w-xl mx-auto mb-12 space-y-4">
+        <div className="text-center max-w-xl mx-auto mb-12 space-y-4 animate-in fade-in slide-in-from-bottom duration-1000">
           <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
-          <h2 className="text-2xl md:text-3xl font-display text-foreground">Our Design Services</h2>
+          <h2 className="text-2xl md:text-3xl font-display text-foreground uppercase tracking-widest">Our Design Services</h2>
           <div className="w-10 h-px bg-accent-gold mx-auto" />
-          <p className="font-body text-foreground/70 text-xs leading-relaxed">
+          <p className="font-body text-foreground/70 text-xs leading-relaxed text-pretty">
             Comprehensive interior solutions tailored to your lifestyle and budget, 
             delivering premium quality across Hyderabad.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div 
+          ref={ref as React.RefObject<HTMLDivElement>}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
           {services.map((service, idx) => (
             <div 
               key={idx} 
-              className="group relative h-[320px] overflow-hidden rounded-none cursor-pointer bg-black/5"
+              className={cn(
+                "group relative h-[320px] overflow-hidden rounded-none cursor-pointer bg-black/5 transition-all duration-700 ease-out",
+                isInView 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-12"
+              )}
+              style={{ transitionDelay: `${idx * 150}ms` }}
             >
               {/* Background Image */}
               <div className="absolute inset-0 z-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src={service.image} 
                   alt={service.title} 
@@ -91,7 +103,7 @@ export function Services() {
 
               {/* Card Content Overlay */}
               <div className="absolute inset-0 z-20 flex flex-col justify-end p-6">
-                <div className="mb-2 flex flex-col items-start translate-y-3 group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]">
+                <div className="mb-2 flex flex-col items-start translate-y-3 group-hover:translate-y-0 transition-transform duration-700 ease-in-out">
                   <div className="w-10 h-10 mb-4 bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 scale-95 group-hover:scale-100 transition-all duration-500">
                     <service.icon className="w-4 h-4 text-accent-gold drop-shadow-md" />
                   </div>
@@ -99,10 +111,10 @@ export function Services() {
                 </div>
 
                 {/* Animated Drawer for Details */}
-                <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]">
+                <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-700 ease-in-out">
                   <div className="overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
                     <div className="flex flex-col space-y-3 pt-2">
-                      <p className="font-body text-white/80 text-[10px] leading-relaxed drop-shadow-md">
+                      <p className="font-body text-white/80 text-[10px] leading-relaxed drop-shadow-md text-pretty">
                         {service.description}
                       </p>
                       <div className="flex flex-col space-y-3 pt-5 border-t border-white/20 mt-2">

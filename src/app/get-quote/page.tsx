@@ -14,6 +14,7 @@ import { CheckCircle2, ChevronRight, ChevronLeft, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useFirestore } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 export default function GetQuotePage() {

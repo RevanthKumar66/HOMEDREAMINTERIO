@@ -30,7 +30,7 @@ export default function AboutPage() {
 
           <div className="container mx-auto px-6 md:px-12 relative z-10 text-center space-y-4">
             <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold drop-shadow-sm">Our Story</span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-white drop-shadow-lg">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-white drop-shadow-lg">
               Crafting Excellence <br />
               <span className="italic gold-text-gradient drop-shadow-none">Since 2016</span>
             </h1>
@@ -42,7 +42,7 @@ export default function AboutPage() {
         </section>
 
         {/* Mission & Vision */}
-        <section className="py-24">
+        <section className="py-12 md:py-24">
           <div className="container mx-auto px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-8">

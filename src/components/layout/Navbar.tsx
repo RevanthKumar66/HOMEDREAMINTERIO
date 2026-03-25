@@ -11,7 +11,18 @@ import { BrandName } from '@/components/ui/BrandName';
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
-  { name: 'Services', href: '/services' },
+  { 
+    name: 'Services', 
+    href: '/services',
+    subLinks: [
+      { name: 'Living Room', href: '/services/living-room' },
+      { name: 'Bedroom', href: '/services/bedroom' },
+      { name: 'Modular Kitchen', href: '/services/kitchen' },
+      { name: 'TV Unit', href: '/services/tv-unit' },
+      { name: 'Bathroom', href: '/services/bathroom' },
+      { name: 'Full Home', href: '/services/full-home' },
+    ]
+  },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -19,6 +30,7 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,16 +58,40 @@ export function Navbar() {
           {/* Desktop Nav */}
           <nav className="flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  "font-subheading text-[9px] tracking-widest uppercase hover:text-accent-gold transition-colors font-bold relative py-1",
-                  isScrolled ? "text-foreground/70" : "text-white/90 drop-shadow-md"
-                )}
+              <div 
+                key={link.name} 
+                className="relative group py-4"
+                onMouseEnter={() => link.subLinks && setServicesOpen(true)}
+                onMouseLeave={() => link.subLinks && setServicesOpen(false)}
               >
-                {link.name}
-              </Link>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "font-subheading text-[9px] tracking-widest uppercase hover:text-accent-gold transition-colors font-bold relative py-1 flex items-center gap-1",
+                    isScrolled ? "text-foreground/70" : "text-white/90 drop-shadow-md"
+                  )}
+                >
+                  {link.name}
+                </Link>
+
+                {/* Dropdown Menu */}
+                {link.subLinks && (
+                  <div className={cn(
+                    "absolute top-full left-0 w-48 bg-white border border-border shadow-2xl py-2 flex flex-col transition-all duration-300 origin-top",
+                    servicesOpen ? "opacity-100 scale-y-100 translate-y-0" : "opacity-0 scale-y-0 -translate-y-2 pointer-events-none"
+                  )}>
+                    {link.subLinks.map((sub) => (
+                      <Link
+                        key={sub.name}
+                        href={sub.href}
+                        className="px-5 py-2.5 font-subheading text-[8px] uppercase tracking-widest text-foreground/70 hover:text-accent-gold hover:bg-secondary transition-colors font-bold border-l-2 border-transparent hover:border-accent-gold"
+                      >
+                        {sub.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -87,17 +123,32 @@ export function Navbar() {
 
         {/* Mobile Dropdown Menu - Small Card Container */}
         {mobileMenuOpen && (
-          <div className="absolute top-14 right-6 w-48 bg-white border border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden z-40">
+          <div className="absolute top-14 right-6 w-56 bg-white border border-border shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden rounded-none overflow-hidden z-40 overflow-y-auto max-h-[70vh]">
             <div className="flex flex-col">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-5 py-3 font-subheading text-[9px] uppercase tracking-widest text-foreground/80 hover:bg-secondary hover:text-accent-gold transition-all font-bold border-b border-border/50 last:border-0"
-                >
-                  {link.name}
-                </Link>
+                <div key={link.name} className="flex flex-col border-b border-border/50 last:border-0">
+                  <Link
+                    href={link.href}
+                    onClick={() => !link.subLinks && setMobileMenuOpen(false)}
+                    className="px-5 py-3 font-subheading text-[9px] uppercase tracking-widest text-foreground/80 hover:bg-secondary hover:text-accent-gold transition-all font-bold flex items-center justify-between"
+                  >
+                    {link.name}
+                  </Link>
+                  {link.subLinks && (
+                    <div className="bg-secondary/20 flex flex-col py-1">
+                      {link.subLinks.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="px-8 py-2 font-subheading text-[8px] uppercase tracking-widest text-foreground/60 hover:text-accent-gold transition-all font-bold"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
               <div className="p-5 bg-secondary/30 space-y-3">
                 <a href="tel:09032456454" className="flex items-center space-x-2 text-[8px] font-subheading uppercase tracking-widest font-bold">

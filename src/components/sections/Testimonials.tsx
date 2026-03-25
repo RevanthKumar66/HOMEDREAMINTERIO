@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useInView } from "@/hooks/use-in-view";
+import { cn } from "@/lib/utils";
 
 const REVIEWS = [
   {
@@ -67,22 +69,38 @@ function StarRating({ count = 5 }: { count?: number }) {
 
 export function Testimonials() {
   const [active, setActive] = useState(0);
-  const visible = REVIEWS.slice(active, active + 3);
+  const [ref, isInView] = useInView({ threshold: 0.1, triggerOnce: true });
+  
+  // Responsive review count
+  const [itemsToShow, setItemsToShow] = useState(3);
+  
+  useEffect(() => {
+    const updateItems = () => {
+      if (window.innerWidth < 640) setItemsToShow(1);
+      else if (window.innerWidth < 1024) setItemsToShow(2);
+      else setItemsToShow(3);
+    };
+    updateItems();
+    window.addEventListener('resize', updateItems);
+    return () => window.removeEventListener('resize', updateItems);
+  }, []);
+
+  const visible = REVIEWS.slice(active, active + itemsToShow);
 
   const prev = () => setActive((a) => Math.max(0, a - 1));
-  const next = () => setActive((a) => Math.min(REVIEWS.length - 3, a + 1));
+  const next = () => setActive((a) => Math.min(REVIEWS.length - itemsToShow, a + 1));
 
   return (
-    <section className="py-16 md:py-20 bg-[#FAFAF8]">
+    <section className="py-10 md:py-12 bg-[#FAFAF8] overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-          <div className="space-y-3">
+          <div className="space-y-3 animate-in fade-in slide-in-from-left duration-1000">
             <span className="font-subheading text-[8px] tracking-[0.35em] uppercase text-accent-gold font-bold">
               Client Love
             </span>
-            <h2 className="font-display text-2xl md:text-3xl text-foreground leading-tight">
+            <h2 className="font-display text-2xl md:text-3xl text-foreground leading-tight uppercase tracking-widest">
               What Our Clients <br />
               <span className="italic gold-text-gradient">Say About Us</span>
             </h2>
@@ -90,7 +108,7 @@ export function Testimonials() {
           </div>
 
           {/* Google Rating Badge */}
-          <div className="flex items-center gap-4 bg-white border border-border px-5 py-4 shadow-sm rounded-sm self-start md:self-auto">
+          <div className="animate-in fade-in slide-in-from-right duration-1000 delay-300 flex items-center gap-4 bg-white border border-border px-5 py-4 shadow-sm rounded-sm self-start md:self-auto">
             {/* Google "G" logo */}
             <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 48 48">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -112,11 +130,20 @@ export function Testimonials() {
         </div>
 
         {/* Review Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div 
+          ref={ref as React.RefObject<HTMLDivElement>}
+          className="grid grid-cols-1 md:grid-cols-3 gap-5"
+        >
           {visible.map((review, i) => (
             <div
               key={active + i}
-              className="bg-white border border-border p-6 flex flex-col gap-4 shadow-sm hover:shadow-md transition-shadow duration-300 group"
+              className={cn(
+                "bg-white border border-border p-6 flex flex-col gap-4 shadow-sm hover:shadow-md transition-all duration-700 group",
+                isInView 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-12"
+              )}
+              style={{ transitionDelay: `${i * 150}ms` }}
             >
               {/* Stars + Google logo */}
               <div className="flex items-center justify-between">

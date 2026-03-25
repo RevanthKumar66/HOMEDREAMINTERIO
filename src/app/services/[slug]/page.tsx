@@ -25,14 +25,15 @@ const SERVICE_DATA: Record<string, any> = {
   "living-room": {
     title: "Living Room Design",
     heroText: "The Heart of Your Home",
+    heroImage: "/Living Room.jpg",
     description: "We create living spaces that are both inviting and sophisticated. Our designs focus on comfort, flow, and the perfect balance of textures and lighting.",
     price: "Starting from ₹710/sqft",
     images: [
-      { id: "l1", url: "https://picsum.photos/seed/living1/1200/800", hint: "luxury living" },
-      { id: "l2", url: "https://picsum.photos/seed/living2/1200/800", hint: "modern lounge" },
-      { id: "l3", url: "https://picsum.photos/seed/living3/1200/800", hint: "elegant decor" },
-      { id: "l4", url: "https://picsum.photos/seed/living4/1200/800", hint: "minimal sofa" },
-      { id: "l5", url: "https://picsum.photos/seed/living5/1200/800", hint: "ambient lighting" },
+      { id: "l1", url: "/Living Room.jpg", hint: "Main Living Hall" },
+      { id: "l2", url: "/hero-home.jpg", hint: "Luxury Villa Lounge" },
+      { id: "l3", url: "/Home Page hero section image.png", hint: "Modern Hallway Design" },
+      { id: "l4", url: "/3d-modern-lighting-lamp-design.jpg", hint: "Accent Lighting & Decor" },
+      { id: "l5", url: "/Philosophy Section image.png", hint: "Warm Aesthetic Living" },
     ],
     process: [
       { step: "01", title: "Concept Board", desc: "Setting the mood with colors and textures." },
@@ -44,14 +45,15 @@ const SERVICE_DATA: Record<string, any> = {
   "bedroom": {
     title: "Bedroom Interiors",
     heroText: "Your Private Sanctuary",
+    heroImage: "/Bedroom.jpg",
     description: "Experience the ultimate in rest and relaxation. Our bedroom designs prioritize tranquility, luxury storage solutions, and personalized aesthetics.",
     price: "Custom Packages Available",
     images: [
-      { id: "b1", url: "https://picsum.photos/seed/bed1/1200/800", hint: "cozy bedroom" },
-      { id: "b2", url: "https://picsum.photos/seed/bed2/1200/800", hint: "luxury master suite" },
-      { id: "b3", url: "https://picsum.photos/seed/bed3/1200/800", hint: "modern wardrobe" },
-      { id: "b4", url: "https://picsum.photos/seed/bed4/1200/800", hint: "minimal bed" },
-      { id: "b5", url: "https://picsum.photos/seed/bed5/1200/800", hint: "bedroom lighting" },
+      { id: "b1", url: "/Bedroom.jpg", hint: "Master Bedroom Suite" },
+      { id: "b2", url: "/Full Home Interiors.jpg", hint: "Cozy Guest Bedroom" },
+      { id: "b3", url: "/Candid Interaction.png", hint: "Bespoke Wardrobes" },
+      { id: "b4", url: "/Hyderabad Apartment View.png", hint: "Bedroom with a View" },
+      { id: "b5", url: "/Living Room.jpg", hint: "Contemporary Details" },
     ],
     process: [
       { step: "01", title: "Mood Analysis", desc: "Defining your personal relaxation style." },
@@ -63,14 +65,15 @@ const SERVICE_DATA: Record<string, any> = {
   "kitchen": {
     title: "Modular Kitchen",
     heroText: "Efficiency Meets Elegance",
+    heroImage: "/Modular Kitchen.jpg",
     description: "High-performance kitchens designed for modern living. We use premium BWP Gurjan Plywood and branded fittings to ensure durability and style.",
     price: "Guaranteed Quality Fittings",
     images: [
-      { id: "k1", url: "https://picsum.photos/seed/kit1/1200/800", hint: "modular kitchen" },
-      { id: "k2", url: "https://picsum.photos/seed/kit2/1200/800", hint: "island kitchen" },
-      { id: "k3", url: "https://picsum.photos/seed/kit3/1200/800", hint: "modern cabinetry" },
-      { id: "k4", url: "https://picsum.photos/seed/kit4/1200/800", hint: "kitchen storage" },
-      { id: "k5", url: "https://picsum.photos/seed/kit5/1200/800", hint: "granite countertop" },
+      { id: "k1", url: "/Modular Kitchen.jpg", hint: "Gourmet Modular Kitchen" },
+      { id: "k2", url: "/hero-home.jpg", hint: "Kitchen Island & Breakfast Bar" },
+      { id: "k3", url: "/CTA Section Background image.png", hint: "Premium Storage Drawers" },
+      { id: "k4", url: "/Home Page hero section image.png", hint: "Contemporary Kitchen Layout" },
+      { id: "k5", url: "/Full Home Interiors.jpg", hint: "Functional Utility Design" },
     ],
     process: [
       { step: "01", title: "Workflow Mapping", desc: "Designing for the perfect golden triangle." },
@@ -82,14 +85,15 @@ const SERVICE_DATA: Record<string, any> = {
   "tv-unit": {
     title: "TV Unit Design",
     heroText: "A Focal Point of Finesse",
+    heroImage: "/TV unit.jpg",
     description: "Bespoke entertainment units that serve as a stunning focal point while managing all your media technology seamlessly.",
     price: "From ₹710/sqft",
     images: [
-      { id: "t1", url: "https://picsum.photos/seed/tv1/1200/800", hint: "modern tv unit" },
-      { id: "t2", url: "https://picsum.photos/seed/tv2/1200/800", hint: "minimal media wall" },
-      { id: "t3", url: "https://picsum.photos/seed/tv3/1200/800", hint: "luxury cabinet" },
-      { id: "t4", url: "https://picsum.photos/seed/tv4/1200/800", hint: "backlit panel" },
-      { id: "t5", url: "https://picsum.photos/seed/tv5/1200/800", hint: "wooden tv wall" },
+      { id: "t1", url: "/TV unit.jpg", hint: "Floating TV Unit Design" },
+      { id: "t2", url: "/Living Room.jpg", hint: "Luxury Media Wall" },
+      { id: "t3", url: "/3d-modern-lighting-lamp-design.jpg", hint: "Backlit Entertainment Center" },
+      { id: "t4", url: "/hero-home.jpg", hint: "Wooden Finished Unit" },
+      { id: "t5", url: "/Hyderabad Apartment View.png", hint: "Minimalist Console" },
     ],
     process: [
       { step: "01", title: "Tech Survey", desc: "Assessing all your media and wiring needs." },
@@ -101,14 +105,15 @@ const SERVICE_DATA: Record<string, any> = {
   "bathroom": {
     title: "Bathroom Design",
     heroText: "Spa-Inspired Serenity",
+    heroImage: "/Bathroom Design.jpg",
     description: "Transform your daily routine into a spa-like experience with premium fixtures, elegant tiling, and ambient lighting.",
     price: "Turnkey Installations",
     images: [
-      { id: "ba1", url: "https://picsum.photos/seed/bath1/1200/800", hint: "luxury bathroom" },
-      { id: "ba2", url: "https://picsum.photos/seed/bath2/1200/800", hint: "spa shower" },
-      { id: "ba3", url: "https://picsum.photos/seed/bath3/1200/800", hint: "modern vanity" },
-      { id: "ba4", url: "https://picsum.photos/seed/bath4/1200/800", hint: "marble bathroom" },
-      { id: "ba5", url: "https://picsum.photos/seed/bath5/1200/800", hint: "ambient bath" },
+      { id: "ba1", url: "/Bathroom Design.jpg", hint: "Modern Spa Bathroom" },
+      { id: "ba2", url: "/hero-home.jpg", hint: "Luxury Vanity Unit" },
+      { id: "ba3", url: "/Full Home Interiors.jpg", hint: "Premium Tiling Work" },
+      { id: "ba4", url: "/3d-modern-lighting-lamp-design.jpg", hint: "Soft Ambient Lighting" },
+      { id: "ba5", url: "/Hyderabad Apartment View.png", hint: "Minimal Wet Area" },
     ],
     process: [
       { step: "01", title: "Site Inspection", desc: "Checking plumbing and waterproofing states." },
@@ -120,14 +125,15 @@ const SERVICE_DATA: Record<string, any> = {
   "full-home": {
     title: "Full Home Interiors",
     heroText: "Complete Transformation",
+    heroImage: "/Full Home Interiors.jpg",
     description: "End-to-end interior solutions for your entire residence. We manage every detail from flooring to false ceilings and bespoke furniture.",
     price: "Best Price Guarantee",
     images: [
-      { id: "f1", url: "https://picsum.photos/seed/full1/1200/800", hint: "luxury penthouse" },
-      { id: "f2", url: "https://picsum.photos/seed/full2/1200/800", hint: "modern apartment" },
-      { id: "f3", url: "https://picsum.photos/seed/full3/1200/800", hint: "home tour" },
-      { id: "f4", url: "https://picsum.photos/seed/full4/1200/800", hint: "minimal villa" },
-      { id: "f5", url: "https://picsum.photos/seed/full5/1200/800", hint: "contemporary house" },
+      { id: "f1", url: "/Full Home Interiors.jpg", hint: "Complete Master Suite" },
+      { id: "f2", url: "/Living Room.jpg", hint: "Living & Dining Flow" },
+      { id: "f3", url: "/Modular Kitchen.jpg", hint: "Open Concept Kitchen" },
+      { id: "f4", url: "/Bedroom.jpg", hint: "Designer Walk-in Closets" },
+      { id: "f5", url: "/hero-home.jpg", hint: "Penthouse Full Makeover" },
     ],
     process: [
       { step: "01", title: "Holistic Design", desc: "Creating a cohesive theme for all rooms." },
@@ -188,19 +194,40 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
       <Navbar />
       <main className="flex-grow">
         {/* Service Hero */}
-        <section className="pt-40 pb-20 bg-secondary/20 border-b border-border">
-          <div className="container mx-auto px-6 md:px-12 text-center space-y-4">
-            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">{data.heroText}</span>
-            <h1 className="text-4xl md:text-6xl font-display leading-tight text-foreground">{data.title}</h1>
-            <p className="max-w-2xl mx-auto text-foreground/70 text-sm font-body leading-relaxed">{data.description}</p>
-            <div className="pt-4">
-              <span className="font-subheading text-[11px] uppercase tracking-widest text-accent-gold font-bold bg-white px-6 py-2 border border-accent-gold/20 shadow-sm">{data.price}</span>
+        <section className="pt-40 pb-12 relative overflow-hidden flex flex-col justify-center min-h-[60vh] border-b border-border">
+          {/* Background Image Layer */}
+          <div className="absolute inset-0 z-0 overflow-hidden">
+            {data.heroImage && (
+              <Image 
+                src={data.heroImage} 
+                alt={data.title} 
+                fill 
+                className="object-cover animate-in fade-in zoom-out-110 duration-1000 fill-mode-both"
+                priority
+              />
+            )}
+            {/* Dark Scrim */}
+            <div className="absolute inset-0 bg-black/60 animate-in fade-in duration-1000" />
+            
+            {/* Gold Gradient Tint */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent" />
+
+            {/* Bottom Vignette */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent animate-in fade-in duration-1000 delay-500" />
+          </div>
+
+          <div className="container mx-auto px-6 md:px-12 relative z-10 text-center space-y-6">
+            <span className="animate-in fade-in slide-in-from-bottom duration-1000 delay-200 fill-mode-both font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold drop-shadow-sm">{data.heroText}</span>
+            <h1 className="animate-in fade-in slide-in-from-bottom duration-1000 delay-300 fill-mode-both text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display leading-tight text-white drop-shadow-lg">{data.title}</h1>
+            <p className="animate-in fade-in slide-in-from-bottom duration-1000 delay-500 fill-mode-both max-w-2xl mx-auto text-white/90 text-[11px] sm:text-sm font-body leading-relaxed drop-shadow-md">{data.description}</p>
+            <div className="pt-6 sm:pt-8 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 fill-mode-both">
+              <span className="font-subheading text-[9px] sm:text-[11px] uppercase tracking-widest text-accent-gold font-bold bg-white/10 backdrop-blur-md px-6 py-2.5 sm:px-8 sm:py-3 border border-accent-gold/40 shadow-xl">{data.price}</span>
             </div>
           </div>
         </section>
 
         {/* Gallery Carousel Section */}
-        <section className="py-24 bg-white overflow-hidden">
+        <section className="py-12 bg-white overflow-hidden">
           <div className="container mx-auto px-6 md:px-12">
             <div className="text-center mb-12 space-y-2">
               <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">Project Showcase</span>
@@ -238,7 +265,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Process Section */}
-        <section className="py-24 bg-secondary/10 border-y border-border">
+        <section className="py-12 bg-secondary/10 border-y border-border">
           <div className="container mx-auto px-6 md:px-12">
             <div className="text-center mb-16 space-y-3">
               <span className="font-subheading text-[9px] tracking-[0.3em] uppercase text-accent-gold font-bold">The Roadmap</span>
@@ -257,7 +284,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
         </section>
 
         {/* Inquiry Form */}
-        <section className="py-24 bg-white">
+        <section className="py-12 bg-white">
           <div className="container mx-auto px-6 max-w-4xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
               <div className="space-y-6">
