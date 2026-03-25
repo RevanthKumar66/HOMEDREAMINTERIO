@@ -13,14 +13,28 @@ export default function AboutPage() {
       <Navbar />
       <main className="flex-grow">
         {/* Page Hero */}
-        <section className="pt-40 pb-20 relative overflow-hidden bg-secondary/20 border-b border-border">
+        <section className="pt-40 pb-20 relative overflow-hidden flex flex-col justify-center border-b border-border min-h-[50vh]">
+          {/* Background Image Layer */}
+          <div className="absolute inset-0 z-0">
+            <img 
+              src="/hero-home.jpg" 
+              alt="Luxury Interior Background" 
+              className="w-full h-full object-cover animate-in fade-in duration-1000"
+            />
+            {/* Premium Dark Overlay */}
+            <div className="absolute inset-0 bg-black/40 animate-in fade-in duration-1000" />
+            
+            {/* Soft Dark Gradient from Bottom */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent animate-in fade-in duration-1000 delay-500" />
+          </div>
+
           <div className="container mx-auto px-6 md:px-12 relative z-10 text-center space-y-4">
-            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Our Story</span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-foreground">
+            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold drop-shadow-sm">Our Story</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-white drop-shadow-lg">
               Crafting Excellence <br />
-              <span className="italic gold-text-gradient">Since 2016</span>
+              <span className="italic gold-text-gradient drop-shadow-none">Since 2016</span>
             </h1>
-            <p className="max-w-xl mx-auto text-foreground/70 text-sm font-body leading-relaxed">
+            <p className="max-w-xl mx-auto text-white/90 text-sm font-body leading-relaxed drop-shadow-md">
               From a small studio in Nizampet to transforming over 500+ homes across Hyderabad, 
               our journey is fueled by a passion for accessible luxury.
             </p>
@@ -56,15 +70,30 @@ export default function AboutPage() {
                   ))}
                 </div>
               </div>
-              <div className="relative group">
-                <img 
-                  src="https://picsum.photos/seed/about2/1000/1200" 
-                  alt="Our Studio" 
-                  className="w-full h-auto transition-all duration-700 brightness-105"
-                />
-                <div className="absolute -bottom-6 -left-6 bg-accent-gold p-8 text-white hidden md:block">
-                  <div className="font-display text-5xl">08+</div>
-                  <div className="font-subheading text-[9px] tracking-widest uppercase font-bold">Years of Innovation</div>
+              {/* Right Side: Styled Image — matches Philosophy section style */}
+              <div className="flex justify-center lg:justify-start">
+                <div className="relative group w-full">
+
+                  {/* Top-left L-corner accent */}
+                  <div className="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-accent-gold z-20 pointer-events-none" />
+                  {/* Bottom-right L-corner accent */}
+                  <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-accent-gold z-20 pointer-events-none" />
+
+                  {/* Image */}
+                  <div className="overflow-hidden w-full">
+                    <img
+                      src="/Candid Interaction.png"
+                      alt="Our Studio"
+                      className="w-full h-auto object-fill transition-transform duration-700 group-hover:scale-[1.03] brightness-105"
+                    />
+                  </div>
+
+                  {/* Years badge */}
+                  <div className="absolute -bottom-4 -left-4 bg-accent-gold px-5 py-4 shadow-md z-20">
+                    <div className="font-display text-3xl text-white leading-none">08+</div>
+                    <div className="font-subheading text-[7px] tracking-[0.2em] uppercase text-white/80 font-bold mt-1">Years of Innovation</div>
+                  </div>
+
                 </div>
               </div>
             </div>
@@ -74,25 +103,40 @@ export default function AboutPage() {
         <TrustBar />
 
         {/* Team Section */}
-        <section className="py-24 bg-secondary/30">
-          <div className="container mx-auto px-6 md:px-12 text-center space-y-16">
-            <div className="space-y-3">
-              <span className="font-subheading text-[10px] tracking-[0.3em] uppercase text-accent-gold font-bold">The Creative Minds</span>
-              <h2 className="text-3xl md:text-4xl font-display text-foreground">Meet Our Visionaries</h2>
+        <section className="py-16 bg-secondary/30">
+          <div className="container mx-auto px-6 md:px-12">
+            <div className="text-center space-y-3 mb-12">
+              <span className="font-subheading text-[9px] tracking-[0.35em] uppercase text-accent-gold font-bold">The Creative Minds</span>
+              <h2 className="text-2xl md:text-3xl font-display text-foreground">Meet Our Visionaries</h2>
+              <div className="w-8 h-px bg-accent-gold mx-auto" />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="group space-y-4">
-                  <div className="aspect-[4/5] relative overflow-hidden bg-white/40">
-                    <img 
-                      src={`https://picsum.photos/seed/team${i}/800/1000`} 
-                      alt="Team Member" 
-                      className="object-cover w-full h-full brightness-105 group-hover:scale-105 transition-transform duration-700"
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-4xl mx-auto">
+              {[
+                { name: "Arjun Reddy",    role: "Lead Designer",        exp: "10 Yrs",  img: "https://randomuser.me/api/portraits/men/32.jpg" },
+                { name: "Priya Sharma",   role: "Interior Architect",   exp: "8 Yrs",   img: "https://randomuser.me/api/portraits/women/44.jpg" },
+                { name: "Ravi Kumar",     role: "3D Visualizer",        exp: "7 Yrs",   img: "https://randomuser.me/api/portraits/men/45.jpg" },
+                { name: "Sneha Nair",     role: "Project Coordinator",  exp: "6 Yrs",   img: "https://randomuser.me/api/portraits/women/68.jpg" },
+              ].map((member, i) => (
+                <div key={i} className="group text-center space-y-3">
+                  {/* Photo */}
+                  <div className="relative mx-auto w-full max-w-[160px] aspect-square overflow-hidden border border-accent-gold/20 group-hover:border-accent-gold/60 transition-all duration-500">
+                    <img
+                      src={member.img}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                     />
+                    {/* Gold overlay on hover */}
+                    <div className="absolute inset-0 bg-accent-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    {/* Exp badge */}
+                    <div className="absolute top-2 right-2 bg-white/90 px-1.5 py-0.5">
+                      <span className="font-subheading text-[6px] tracking-widest uppercase text-accent-gold font-bold">{member.exp}</span>
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="text-xl font-display text-foreground">Creative Lead {i}</h3>
-                    <p className="font-subheading text-[9px] tracking-widest uppercase text-accent-gold font-bold">Senior Interior Architect</p>
+                  {/* Info */}
+                  <div>
+                    <h3 className="font-display text-sm text-foreground">{member.name}</h3>
+                    <p className="font-subheading text-[7px] tracking-[0.15em] uppercase text-accent-gold font-bold mt-0.5">{member.role}</p>
                   </div>
                 </div>
               ))}

@@ -15,15 +15,32 @@ export default function ServicesPage() {
       <Navbar />
       <main className="flex-grow">
         {/* Page Hero */}
-        <section className="pt-40 pb-20 relative overflow-hidden bg-secondary/20 border-b border-border">
+        <section className="pt-40 pb-20 relative overflow-hidden flex flex-col justify-center min-h-[50vh] border-b border-border">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src="/Home Page hero section image.png"
+              alt="Services Hero"
+              className="w-full h-full object-cover animate-in fade-in duration-1000"
+            />
+            {/* Dark scrim left → transparent */}
+            <div className="absolute inset-0 bg-black/60" />
+            {/* Gold gradient tint */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent" />
+            {/* Bottom vignette */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
+          </div>
+
           <div className="container mx-auto px-6 md:px-12 relative z-10 text-center space-y-4">
-            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold">Expertise</span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-foreground">
+            <span className="font-subheading text-[10px] tracking-[0.4em] uppercase text-accent-gold font-bold drop-shadow-sm">
+              Expertise
+            </span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display leading-[1.1] text-white drop-shadow-lg">
               Bespoke Interior <br />
               <span className="italic gold-text-gradient">Solutions</span>
             </h1>
-            <p className="max-w-xl mx-auto text-foreground/70 text-sm font-body leading-relaxed">
-              From concept to completion, we provide end-to-end design services 
+            <p className="max-w-xl mx-auto text-white/85 text-sm font-body leading-relaxed drop-shadow-md">
+              From concept to completion, we provide end-to-end design services
               tailored to your unique style and functional needs.
             </p>
           </div>
@@ -34,14 +51,19 @@ export default function ServicesPage() {
         {/* Detailed Process */}
         <section className="py-24">
           <div className="container mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="relative">
-                <img 
-                  src="https://picsum.photos/seed/process/1000/1200" 
-                  alt="Our Process" 
-                  className="w-full h-auto brightness-105"
-                />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border border-accent-gold/10 scale-105 pointer-events-none" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+              <div className="relative group w-full h-full min-h-[320px] max-h-[420px]">
+                {/* Top-left L-corner */}
+                <div className="absolute -top-3 -left-3 w-10 h-10 border-t-2 border-l-2 border-accent-gold z-10 pointer-events-none" />
+                {/* Bottom-right L-corner */}
+                <div className="absolute -bottom-3 -right-3 w-10 h-10 border-b-2 border-r-2 border-accent-gold z-10 pointer-events-none" />
+                <div className="overflow-hidden w-full h-full">
+                  <img
+                    src="https://picsum.photos/seed/process/1200/900"
+                    alt="Our Process"
+                    className="w-full h-full object-cover brightness-105 transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
               <div className="space-y-10 lg:pl-10">
                 <div className="space-y-3">

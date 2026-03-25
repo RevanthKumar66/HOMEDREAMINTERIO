@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Luxury living room with gold accents",
-      "imageUrl": "https://picsum.photos/seed/interior1/1920/1080",
-      "imageHint": "luxury living room"
+      "description": "Home Dream Interio hero section",
+      "imageUrl": "/Home Page hero section image.png",
+      "imageHint": "luxury interior hero"
     },
     {
       "id": "service-living",

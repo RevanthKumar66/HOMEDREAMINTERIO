@@ -12,7 +12,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[90vh] w-full overflow-hidden flex flex-col justify-center pt-32 pb-24">
-      {/* Background with softer overlay for high contrast text */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
           src={heroImg?.imageUrl || ''}
@@ -21,27 +21,29 @@ export function Hero() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-white/75 backdrop-blur-[1px]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
+        {/* Dark scrim from left → transparent — makes text readable, image untouched on right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
+        {/* Subtle bottom vignette for depth */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/50 to-transparent" />
       </div>
 
       {/* Content */}
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="max-w-2xl space-y-8">
-          <div className="flex items-center space-x-3 animate-in fade-in slide-in-from-left-4 duration-1000">
+          <div className="flex items-center space-x-3 animate-in fade-in slide-in-from-left-4 duration-1000 drop-shadow-sm">
             <div className="w-8 h-px bg-accent-gold" />
             <span className="font-subheading text-[9px] tracking-[0.4em] uppercase text-accent-gold font-bold">
               Hyderabad's Premium Interior Studio
             </span>
           </div>
 
-          <h1 className="font-display text-4xl md:text-5xl lg:text-7xl text-foreground leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-7xl text-white drop-shadow-lg leading-[1.1] animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
             Designing Spaces <br />
-            <span className="italic gold-text-gradient">Where Luxury Meets</span> <br />
+            <span className="italic gold-text-gradient drop-shadow-none">Where Luxury Meets</span> <br />
             Personal Expression
           </h1>
 
-          <p className="font-body text-xs md:text-sm text-foreground/80 max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-700 leading-relaxed">
+          <p className="font-body text-xs md:text-sm text-white/90 drop-shadow-md max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-700 leading-relaxed">
             We blend timeless aesthetics with your vision to create
             interiors that inspire. Over 500+ homes transformed across Hyderabad 
             with a focus on "We Adopt Your Needs".
@@ -54,9 +56,9 @@ export function Hero() {
             <Button variant="outline" className="border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-white rounded-none h-11 px-10 font-subheading uppercase tracking-widest text-[9px] transition-all bg-transparent">
               <Link href="/get-quote">Free Quote</Link>
             </Button>
-            <button className="flex items-center space-x-3 group font-subheading text-[9px] uppercase tracking-widest text-foreground hover:text-accent-gold transition-colors ml-2">
-              <div className="w-10 h-10 rounded-full border border-accent-gold/40 flex items-center justify-center group-hover:bg-accent-gold/10 transition-all">
-                <Play className="w-3 h-3 text-accent-gold fill-accent-gold" />
+            <button className="flex items-center space-x-3 group font-subheading text-[9px] uppercase tracking-widest text-white hover:text-accent-gold transition-colors ml-2 drop-shadow-md">
+              <div className="w-10 h-10 rounded-full border border-accent-gold/40 flex items-center justify-center group-hover:bg-accent-gold/20 transition-all backdrop-blur-sm">
+                <Play className="w-3 h-3 text-accent-gold border-none" />
               </div>
               <span className="font-bold">Our Story</span>
             </button>

@@ -38,36 +38,48 @@ export function Navbar() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Logo with Typing Animation */}
         <Link href="/">
-          <BrandName />
+          <BrandName className={isScrolled ? "text-foreground" : "text-white drop-shadow-lg"} />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="font-subheading text-[9px] tracking-widest uppercase text-foreground/70 hover:text-accent-gold transition-colors font-bold relative py-1"
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
+        {/* Desktop Header Content (Nav + Actions) */}
+        <div className="hidden lg:flex items-center space-x-10">
+          {/* Desktop Nav */}
+          <nav className="flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={cn(
+                  "font-subheading text-[9px] tracking-widest uppercase hover:text-accent-gold transition-colors font-bold relative py-1",
+                  isScrolled ? "text-foreground/70" : "text-white/90 drop-shadow-md"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
 
-        {/* Right Actions */}
-        <div className="hidden lg:flex items-center space-x-6">
-          <a href="tel:09032456454" className="flex items-center space-x-2 text-[9px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors font-bold">
-            <Phone className="w-2.5 h-2.5 text-accent-gold" />
-            <span>090324 56454</span>
-          </a>
-          <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-5 border-none shadow-sm">
-            <Link href="/get-quote">Free Quote</Link>
-          </Button>
+          {/* Right Actions */}
+          <div className="flex items-center space-x-6">
+            <a href="tel:09032456454" className={cn(
+              "flex items-center space-x-2 text-[9px] font-subheading tracking-widest uppercase hover:text-accent-gold transition-colors font-bold",
+              isScrolled ? "text-foreground" : "text-white drop-shadow-md"
+            )}>
+              <Phone className="w-2.5 h-2.5 text-accent-gold" />
+              <span>090324 56454</span>
+            </a>
+            <Button asChild className="gold-bg-gradient text-white rounded-none font-subheading uppercase tracking-widest text-[8px] h-8 px-5 border-none shadow-sm">
+              <Link href="/get-quote">Free Quote</Link>
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-foreground hover:text-accent-gold transition-colors p-2 z-50"
+          className={cn(
+            "lg:hidden hover:text-accent-gold transition-colors p-2 z-50",
+            isScrolled ? "text-foreground" : "text-white drop-shadow-md"
+          )}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
